@@ -11,7 +11,7 @@ A sustainability-focused packaging knowledge and corporate website for Polar Can
 - Astro
 - TypeScript
 - Plain CSS
-- Cloudflare Pages
+- Cloudflare Workers static assets
 - GitHub
 
 The project is a static Astro site. Production builds are generated in `dist/`.
@@ -50,13 +50,32 @@ npm run preview
 - `main` — testing and staging
 - `production` — live production
 
-Cloudflare Pages should deploy `main` as a preview environment and `production` as the production environment. The `polarcanvas.org` custom domain must point only to the production deployment.
+Cloudflare Workers Builds should deploy `main` as the staging/preview environment and `production` as the live production environment. The `polarcanvas.org` custom domain must point only to the production deployment.
+
+## Cloudflare Workers Builds
+
+Configure the connected Git repository with:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `production` |
+| Non-production preview branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+The Worker is assets-only. Its configuration serves the generated `./dist` directory and does not include Worker code, Pages Functions, backend services or environment variables.
+
+For a complete local build followed by deployment, use:
+
+```sh
+npm run deploy
+```
 
 ## Release workflow
 
 1. Develop and test on `main`.
 2. Push `main`.
-3. Verify the staging deployment.
+3. Verify the Workers preview deployment.
 4. Merge `main` into `production`.
 5. Push `production`.
 6. Verify the live website.
