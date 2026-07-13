@@ -1,0 +1,259 @@
+---
+import ContentPageLayout from '../layouts/ContentPageLayout.astro';
+
+const groups = [
+	{
+		name: 'Sustainability',
+		description: 'Environmental principles, material cycles and the impact of packaging decisions.',
+		pages: [
+			{ title: 'Sustainable Packaging', href: '/sustainable-packaging', live: true },
+			{ title: 'Circular Economy', href: '#', live: false },
+			{ title: 'Recycling', href: '#', live: false },
+			{ title: 'Environmental Impact', href: '#', live: false },
+			{ title: 'Carbon Reduction', href: '#', live: false },
+		],
+	},
+	{
+		name: 'Products',
+		description: 'Paper-based packaging categories, structures and application-specific solutions.',
+		pages: [
+			{ title: 'Eco-Friendly Products', href: '/eco-friendly-products', live: true },
+			{ title: 'Corrugated Boxes', href: '#', live: false },
+			{ title: 'Industrial Packaging', href: '#', live: false },
+			{ title: 'E-commerce Packaging', href: '#', live: false },
+			{ title: 'Packaging Inserts', href: '#', live: false },
+		],
+	},
+	{
+		name: 'Knowledge Centre',
+		description: 'Evergreen guidance for understanding packaging materials, design and industry change.',
+		pages: [
+			{ title: 'Packaging Trends', href: '/packaging-trends', live: true },
+			{ title: 'Packaging Economics', href: '/packaging-economics', live: true },
+			{ title: 'Packaging Materials', href: '#', live: false },
+			{ title: 'Packaging Design', href: '#', live: false },
+			{ title: 'Packaging Testing', href: '#', live: false },
+			{ title: 'Packaging Glossary', href: '#', live: false },
+			{ title: 'Industry Reports', href: '#', live: false },
+			{ title: 'Case Studies', href: '#', live: false },
+		],
+	},
+	{
+		name: 'Tools (Future)',
+		description: 'Practical reference tools planned to support packaging evaluation and specification.',
+		pages: [
+			{ title: 'Packaging Calculator', href: '#', live: false },
+			{ title: 'GSM Calculator', href: '#', live: false },
+			{ title: 'Board Strength Guide', href: '#', live: false },
+			{ title: 'Box Style Explorer', href: '#', live: false },
+		],
+	},
+	{
+		name: 'Polar Canvas',
+		description: 'The organisation, its direction, development and ways to connect.',
+		pages: [
+			{ title: 'Our Vision', href: '/our-vision', live: true },
+			{ title: 'About Polar Canvas', href: '#', live: false },
+			{ title: 'Our Story', href: '#', live: false },
+			{ title: 'Sustainability Journey', href: '#', live: false },
+			{ title: 'Contact', href: '#', live: false },
+		],
+	},
+];
+---
+
+<ContentPageLayout
+	title="Site Map | Polar Canvas"
+	description="Development reference for the planned Polar Canvas website information architecture."
+	eyebrow="Development Reference"
+	heading="Website Information Architecture"
+	lead="A structured view of the current and planned Polar Canvas website. Live pages are linked; future sections are identified as coming soon."
+	breadcrumbTitle="Site Map"
+>
+	<div slot="intro" class="container" aria-labelledby="site-structure-heading">
+				<div class="site-map-intro">
+					<div class="section-heading-group">
+						<p class="eyebrow">Planned Structure</p>
+						<h2 id="site-structure-heading">Five clear areas for future growth.</h2>
+					</div>
+					<div class="status-key" aria-label="Page status key">
+						<span><i class="status-dot status-dot-live"></i>Live page</span>
+						<span><i class="status-dot status-dot-future"></i>Coming soon</span>
+					</div>
+				</div>
+
+				<div class="site-map-grid">
+					{
+						groups.map(({ name, description, pages }, groupIndex) => (
+							<section class="site-map-group" aria-labelledby={`site-map-group-${groupIndex}`}>
+								<div class="group-heading">
+									<span>{String(groupIndex + 1).padStart(2, '0')}</span>
+									<div>
+										<h3 id={`site-map-group-${groupIndex}`}>{name}</h3>
+										<p>{description}</p>
+									</div>
+								</div>
+
+								<ul>
+									{pages.map(({ title, href, live }) => (
+										<li>
+											<a href={href} aria-label={live ? title : `${title} (Coming Soon)`}>
+												<span>{title}</span>
+												<small class:list={{ live }}>{live ? 'Live' : 'Coming Soon'}</small>
+											</a>
+										</li>
+									))}
+								</ul>
+							</section>
+						))
+					}
+				</div>
+	</div>
+</ContentPageLayout>
+
+<style>
+	.site-map-intro {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 3rem;
+		margin-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.status-key {
+		display: flex;
+		flex: 0 0 auto;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.25rem;
+		padding-bottom: 0.5rem;
+	}
+
+	.status-key span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--color-muted);
+		font-size: 0.75rem;
+	}
+
+	.status-dot {
+		display: inline-block;
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 50%;
+	}
+
+	.status-dot-live {
+		background: var(--color-forest);
+	}
+
+	.status-dot-future {
+		border: 1px solid var(--color-moss);
+		background: transparent;
+	}
+
+	.site-map-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 clamp(3rem, 7vw, 7rem);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.site-map-group {
+		padding-block: 2.5rem 3rem;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.group-heading {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: 1rem;
+		margin-bottom: 2rem;
+	}
+
+	.group-heading > span {
+		padding-top: 0.3rem;
+		color: var(--color-moss);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.group-heading h3 {
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h3);
+		font-weight: 500;
+		line-height: 1.25;
+	}
+
+	.group-heading p {
+		max-width: 31rem;
+		margin: 0.75rem 0 0;
+		color: var(--color-muted);
+		font-size: 0.86rem;
+		line-height: 1.65;
+	}
+
+	.site-map-group ul {
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+		list-style: none;
+	}
+
+	.site-map-group li {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.site-map-group a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding-block: 0.9rem;
+		color: var(--color-charcoal);
+		font-size: 0.9rem;
+		font-weight: 600;
+		text-decoration: none;
+		transition: color var(--transition-standard);
+	}
+
+	.site-map-group a:hover,
+	.site-map-group a:focus-visible {
+		color: var(--color-ocean);
+	}
+
+	.site-map-group small {
+		flex: 0 0 auto;
+		color: var(--color-muted);
+		font-size: 0.64rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.site-map-group small.live {
+		color: var(--color-forest);
+	}
+
+	@media (max-width: 800px) {
+		.site-map-intro {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 1.5rem;
+		}
+
+		.site-map-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.group-heading {
+			grid-template-columns: 2rem 1fr;
+			gap: 0.75rem;
+		}
+	}
+</style>

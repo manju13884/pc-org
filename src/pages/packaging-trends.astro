@@ -1,0 +1,643 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const trends = [
+	{
+		title: 'Sustainable Packaging',
+		overview:
+			'Sustainable packaging considers protection, material selection, production, distribution and end-of-life recovery as parts of one connected system.',
+		importance:
+			'It encourages businesses to reduce avoidable material while maintaining the performance needed to prevent product damage and waste.',
+		outlook:
+			'Progress is likely to depend on practical design improvements, clearer material choices and closer coordination across supply chains.',
+	},
+	{
+		title: 'Circular Economy',
+		overview:
+			'Circular thinking aims to keep materials useful for longer through reuse, recovery, recycling and the considered use of recycled inputs.',
+		importance:
+			'Packaging is produced at significant scale, so effective collection and material recovery can preserve value and reduce demand for new resources.',
+		outlook:
+			'Design compatibility with established recovery systems will remain important as circular-economy expectations develop.',
+	},
+	{
+		title: 'Paper-Based Alternatives',
+		overview:
+			'Paper-based formats are being evaluated for applications traditionally served by plastics or other rigid materials where performance requirements permit.',
+		importance:
+			'Paper and corrugated materials are familiar to many recycling systems and can incorporate renewable or recovered fibre.',
+		outlook:
+			'Future adoption will depend on moisture, barrier, strength and product-safety needs rather than material preference alone.',
+	},
+	{
+		title: 'Lightweight Packaging',
+		overview:
+			'Lightweighting reduces package weight by refining dimensions, material grades and structural design while preserving required protection.',
+		importance:
+			'Lower material weight can influence resource use, handling, storage and transport efficiency across the packaging lifecycle.',
+		outlook:
+			'Engineering and performance testing will continue to guide where material reductions are practical and where additional strength remains necessary.',
+	},
+	{
+		title: 'Digital Printing',
+		overview:
+			'Digital printing enables packaging graphics and variable information to be produced without some of the traditional setup requirements of analogue processes.',
+		importance:
+			'It can support shorter production runs, version changes, regional information and more flexible packaging communication.',
+		outlook:
+			'Its role will be shaped by print quality, production speed, cost, substrate compatibility and the needs of each application.',
+	},
+	{
+		title: 'Smart Packaging',
+		overview:
+			'Smart packaging uses identifiers, sensors or connected information to communicate product, handling, authenticity or condition data.',
+		importance:
+			'Appropriate technologies can improve visibility and provide useful information to customers, operators and supply-chain partners.',
+		outlook:
+			'Adoption will depend on clear practical value, data governance, affordability and responsible integration with recyclable packaging structures.',
+	},
+	{
+		title: 'Automation in Manufacturing',
+		overview:
+			'Automation supports repeatable production, process monitoring, handling and quality control within packaging manufacturing.',
+		importance:
+			'Well-designed automation can improve consistency, reduce process variation and help people focus on higher-value operational decisions.',
+		outlook:
+			'Implementation will continue at different speeds according to production scale, workforce needs, product variety and investment priorities.',
+	},
+	{
+		title: 'Packaging for E-commerce',
+		overview:
+			'E-commerce packaging is designed for parcel networks, repeated handling, fulfilment operations and direct delivery to customers.',
+		importance:
+			'Packages must protect individual shipments while limiting unnecessary volume, fillers and complexity for the person receiving them.',
+		outlook:
+			'Right-sizing, straightforward opening and practical return or recycling experiences will remain important design considerations.',
+	},
+	{
+		title: 'Supply Chain Optimisation',
+		overview:
+			'Packaging dimensions, weight, stacking strength and pack configuration influence storage, pallet utilisation and transport efficiency.',
+		importance:
+			'Packaging designed in isolation can create hidden costs or waste elsewhere in handling and distribution.',
+		outlook:
+			'More packaging decisions are likely to consider the full journey from manufacturing through warehousing, delivery and recovery.',
+	},
+	{
+		title: 'Packaging Data and Traceability',
+		overview:
+			'Data can connect packaging specifications, production records, product movement, quality information and recovery instructions.',
+		importance:
+			'Reliable information supports consistent manufacturing, informed improvement and greater supply-chain visibility.',
+		outlook:
+			'Useful traceability will depend on shared standards, data quality, interoperability and proportional use of technology.',
+	},
+];
+
+const recommendations = [
+	{
+		title: 'Review packaging regularly',
+		text: 'Revisit specifications as products, materials, transport routes and customer requirements change.',
+	},
+	{
+		title: 'Reduce unnecessary material',
+		text: 'Identify excess board, void space or secondary elements without weakening required protection.',
+	},
+	{
+		title: 'Improve logistics efficiency',
+		text: 'Consider how package dimensions and weight affect storage, pallets, handling and vehicle utilisation.',
+	},
+	{
+		title: 'Design for recycling',
+		text: 'Prefer clear material combinations and constructions compatible with available recovery systems.',
+	},
+	{
+		title: 'Understand regulations',
+		text: 'Monitor the requirements relevant to materials, labelling, recovery and the markets where packaging is used.',
+	},
+	{
+		title: 'Work with packaging partners early',
+		text: 'Include packaging expertise while product, production and distribution decisions can still be influenced.',
+	},
+];
+
+const perspectivePoints = [
+	'Product protection',
+	'Manufacturing efficiency',
+	'Customer-specific design',
+	'Responsible material usage',
+];
+---
+
+<BaseLayout
+	title="Packaging Trends | Polar Canvas"
+	description="Explore long-term trends influencing sustainable packaging, digital printing, circular economy, manufacturing innovation and logistics."
+>
+	<Header />
+
+	<main>
+		<section class="trends-hero">
+			<div class="container trends-hero-grid">
+				<div>
+					<p class="eyebrow">Industry Insights</p>
+					<h1>Packaging Trends Shaping the Future</h1>
+					<p class="lead trends-hero-lead">
+						The packaging industry continues to evolve through innovation, sustainability, digital
+						technologies and changing customer expectations.
+					</p>
+				</div>
+
+				<div class="movement-visual" aria-hidden="true">
+					<svg viewBox="0 0 560 440" role="presentation">
+						<path class="movement-ring movement-ring-one" d="M93 220C93 120 174 39 274 39S455 120 455 220S374 401 274 401S93 320 93 220Z" />
+						<path class="movement-ring movement-ring-two" d="M143 220C143 148 202 89 274 89S405 148 405 220S346 351 274 351S143 292 143 220Z" />
+						<path class="movement-path movement-path-forest" d="M24 337C122 234 202 309 284 197C353 103 437 91 539 54" />
+						<path class="movement-path movement-path-ocean" d="M8 389C130 289 225 372 320 254C386 172 456 160 551 121" />
+						<path class="movement-arrow" d="M367 80C412 101 443 137 457 180M439 162L457 180L466 154" />
+						<path class="movement-layer" d="M177 298L304 261L429 298L303 337L177 298Z" />
+						<path class="movement-flute" d="M190 319C204 304 218 304 232 319S260 334 274 319S302 304 316 319S344 334 358 319S386 304 415 319" />
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space introduction-section" aria-labelledby="introduction-heading">
+			<div class="container editorial-two-column introduction-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">A changing system</p>
+					<h2 id="introduction-heading">Why packaging continues to evolve</h2>
+				</div>
+				<div class="introduction-copy">
+					<p>
+						Packaging responds to changes beyond the package itself. Consumer expectations influence
+						convenience and communication, while environmental considerations and regulations affect
+						material selection, design and recovery.
+					</p>
+					<p>
+						At the same time, manufacturing technologies, logistics networks and digital
+						transformation are changing how packaging is produced, monitored and moved. The most
+						useful developments balance these influences with the essential need to protect the
+						product.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space surface-muted major-trends-section" aria-labelledby="major-trends-heading">
+			<div class="container">
+				<div class="section-heading-group major-trends-heading">
+					<p class="eyebrow">Major Trends</p>
+					<h2 id="major-trends-heading">Long-term forces shaping packaging</h2>
+					<p>
+						These developments overlap and influence one another. Their relevance depends on the
+						product, material, market and supply chain in which packaging must perform.
+					</p>
+				</div>
+
+				<div class="trends-grid">
+					{
+						trends.map(({ title, overview, importance, outlook }, index) => (
+							<article class="trend-item">
+								<span class="item-number">{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<dl>
+									<div>
+										<dt>Overview</dt>
+										<dd>{overview}</dd>
+									</div>
+									<div>
+										<dt>Why it matters</dt>
+										<dd>{importance}</dd>
+									</div>
+									<div>
+										<dt>Future outlook</dt>
+										<dd>{outlook}</dd>
+									</div>
+								</dl>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space considerations-section" aria-labelledby="considerations-heading">
+			<div class="container">
+				<div class="section-heading-group considerations-heading">
+					<p class="eyebrow">Practical Response</p>
+					<h2 id="considerations-heading">What businesses should consider</h2>
+				</div>
+
+				<ol class="feature-grid-three recommendation-grid">
+					{
+						recommendations.map(({ title, text }, index) => (
+							<li>
+								<span class="item-number">{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<p>{text}</p>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</section>
+
+		<section class="section-space surface-forest perspective-section" aria-labelledby="perspective-heading">
+			<div class="container perspective-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Polar Canvas Perspective</p>
+					<h2 id="perspective-heading">Our Perspective</h2>
+					<p class="perspective-message">
+						Polar Canvas studies long-term packaging developments to understand where practical
+						improvements may be possible. The objective is not to follow every new idea, but to
+						evaluate which materials, methods and technologies can contribute to better packaging
+						decisions.
+					</p>
+				</div>
+
+				<ul class="perspective-list">
+					{perspectivePoints.map((point, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{point}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="cta-section-global trends-cta" aria-labelledby="trends-cta-heading">
+			<div class="container-narrow">
+				<p class="eyebrow">Related Knowledge</p>
+				<h2 id="trends-cta-heading">Continue Exploring</h2>
+				<div class="trends-actions">
+					<a class="button button-primary" href="/sustainable-packaging">Sustainable Packaging</a>
+					<a class="button button-outline" href="/eco-friendly-products">Eco-Friendly Products</a>
+					<a class="button button-outline" href="/packaging-economics">Packaging Economics</a>
+					<a class="button button-outline" href="/our-vision">Our Vision</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.trends-hero {
+		overflow: hidden;
+		background: var(--color-off-white);
+	}
+
+	.trends-hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+		align-items: center;
+		gap: clamp(3rem, 8vw, 8rem);
+		padding-block: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.trends-hero h1 {
+		max-width: 790px;
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h1);
+		font-weight: 500;
+		letter-spacing: -0.045em;
+		line-height: 0.99;
+	}
+
+	.trends-hero-lead {
+		margin: 2rem 0 0;
+	}
+
+	.movement-visual {
+		width: min(100%, 28rem);
+		margin-left: auto;
+	}
+
+	.movement-visual svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.movement-ring,
+	.movement-path,
+	.movement-arrow,
+	.movement-flute {
+		fill: none;
+		stroke-linecap: round;
+	}
+
+	.movement-ring-one {
+		stroke: rgba(31, 77, 58, 0.2);
+		stroke-width: 1.5;
+	}
+
+	.movement-ring-two {
+		stroke: rgba(47, 111, 126, 0.2);
+		stroke-dasharray: 4 9;
+		stroke-width: 1;
+	}
+
+	.movement-path-forest {
+		stroke: var(--color-forest);
+		stroke-width: 2.5;
+	}
+
+	.movement-path-ocean {
+		stroke: var(--color-ocean);
+		stroke-width: 2;
+	}
+
+	.movement-arrow {
+		stroke: var(--color-moss);
+		stroke-linejoin: round;
+		stroke-width: 2;
+	}
+
+	.movement-layer {
+		fill: rgba(216, 195, 165, 0.34);
+		stroke: var(--color-forest);
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.movement-flute {
+		stroke: var(--color-ocean);
+		stroke-width: 2;
+	}
+
+	.introduction-section {
+		background: var(--color-white);
+	}
+
+	.introduction-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.72fr);
+	}
+
+	.introduction-copy {
+		padding-top: 3.25rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.introduction-copy p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 1.01rem;
+		line-height: 1.8;
+	}
+
+	.introduction-copy p + p {
+		margin-top: 1.35rem;
+	}
+
+	.major-trends-heading,
+	.considerations-heading {
+		margin-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.trends-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		border-top: 1px solid var(--color-border);
+	}
+
+	.trend-item {
+		min-height: 34rem;
+		padding: 2.25rem clamp(1.5rem, 4vw, 4rem) 3rem 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.trend-item:nth-child(even) {
+		padding-right: 0;
+		padding-left: clamp(1.5rem, 4vw, 4rem);
+		border-left: 1px solid var(--color-border);
+	}
+
+	.item-number,
+	.perspective-list span {
+		color: var(--color-moss);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.trend-item h3,
+	.recommendation-grid h3 {
+		margin: 2rem 0 1.25rem;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h3);
+		font-weight: 500;
+		line-height: 1.25;
+	}
+
+	.trend-item dl {
+		margin: 0;
+	}
+
+	.trend-item dl > div {
+		padding-block: 1rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.trend-item dl > div:last-child {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.trend-item dt {
+		margin-bottom: 0.45rem;
+		color: var(--color-ocean);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.trend-item dd {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.88rem;
+		line-height: 1.68;
+	}
+
+	.recommendation-grid {
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+		list-style: none;
+	}
+
+	.recommendation-grid li {
+		min-height: 15rem;
+		padding: 2rem clamp(1.25rem, 3vw, 2.5rem) 2.5rem 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.recommendation-grid li:not(:nth-child(3n + 1)) {
+		padding-left: clamp(1.25rem, 3vw, 2.5rem);
+		border-left: 1px solid var(--color-border);
+	}
+
+	.recommendation-grid p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.94rem;
+		line-height: 1.75;
+	}
+
+	.perspective-section {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.perspective-section::after {
+		position: absolute;
+		right: -8%;
+		bottom: -8rem;
+		width: min(46rem, 55vw);
+		height: 17rem;
+		border: 1px solid rgba(220, 236, 239, 0.16);
+		border-radius: 50% 50% 0 0;
+		content: '';
+		transform: rotate(-7deg);
+	}
+
+	.perspective-grid {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.55fr);
+		gap: clamp(4rem, 10vw, 9rem);
+	}
+
+	.perspective-section .section-heading-group h2 {
+		color: var(--color-off-white);
+	}
+
+	.perspective-message {
+		max-width: 720px;
+		margin: 2rem 0 0;
+		color: rgba(247, 246, 242, 0.76);
+		font-size: var(--text-lead);
+		line-height: 1.8;
+	}
+
+	.perspective-list {
+		align-self: end;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid rgba(247, 246, 242, 0.18);
+		list-style: none;
+	}
+
+	.perspective-list li {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: 0.75rem;
+		padding-block: 1rem;
+		border-bottom: 1px solid rgba(247, 246, 242, 0.18);
+		color: var(--color-off-white);
+		font-size: 0.92rem;
+		font-weight: 600;
+	}
+
+	.perspective-list span {
+		color: var(--color-kraft);
+	}
+
+	.trends-cta h2 {
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h2);
+		font-weight: 500;
+		letter-spacing: -0.035em;
+		line-height: 1.08;
+	}
+
+	.trends-actions {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.9rem;
+		margin-top: 2.25rem;
+	}
+
+	@media (max-width: 960px) {
+		.trends-hero-grid,
+		.perspective-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.trends-hero-grid {
+			gap: 0;
+		}
+
+		.movement-visual {
+			width: min(72%, 27rem);
+			margin: -1rem 0 0 auto;
+		}
+
+		.recommendation-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.recommendation-grid li:not(:nth-child(3n + 1)) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.recommendation-grid li:nth-child(even) {
+			padding-left: clamp(1.25rem, 3vw, 2.5rem);
+			border-left: 1px solid var(--color-border);
+		}
+	}
+
+	@media (max-width: 800px) {
+		.introduction-copy {
+			padding-top: 2rem;
+		}
+
+		.trends-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.trend-item,
+		.trend-item:nth-child(even) {
+			min-height: auto;
+			padding: 2rem 0 2.5rem;
+			border-left: 0;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.trends-hero-grid {
+			padding-block: 2rem 0;
+		}
+
+		.trends-hero h1 {
+			font-size: clamp(2.65rem, 13.5vw, 4rem);
+		}
+
+		.movement-visual {
+			width: 100%;
+		}
+
+		.recommendation-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.recommendation-grid li,
+		.recommendation-grid li:nth-child(even) {
+			min-height: auto;
+			padding: 1.75rem 0 2rem;
+			border-left: 0;
+		}
+
+		.trends-actions {
+			align-items: stretch;
+			flex-direction: column;
+		}
+	}
+</style>

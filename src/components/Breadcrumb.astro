@@ -1,0 +1,66 @@
+---
+interface BreadcrumbParent {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	title: string;
+	parent: BreadcrumbParent | BreadcrumbParent[];
+}
+
+const { title, parent } = Astro.props;
+const parents = Array.isArray(parent) ? parent : [parent];
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+	<div class="container">
+		<ol>
+			{parents.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+			<li aria-current="page">{title}</li>
+		</ol>
+	</div>
+</nav>
+
+<style>
+	.breadcrumb {
+		border-bottom: 1px solid var(--color-border);
+		background: var(--color-off-white);
+	}
+
+	ol {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		margin: 0;
+		padding-block: 0.7rem;
+		list-style: none;
+	}
+
+	li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		color: var(--color-muted);
+		font-size: 0.76rem;
+		line-height: 1.5;
+	}
+
+	li + li::before {
+		color: var(--color-moss);
+		content: '/';
+	}
+
+	a {
+		color: var(--color-forest);
+		font-weight: 600;
+		text-decoration-color: rgba(31, 77, 58, 0.32);
+		text-underline-offset: 0.25em;
+	}
+
+	a:hover,
+	a:focus-visible {
+		color: var(--color-ocean);
+	}
+</style>

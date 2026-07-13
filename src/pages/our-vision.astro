@@ -1,0 +1,634 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const principles = [
+	{
+		title: 'Responsible Manufacturing',
+		text: 'We believe production should become more efficient, disciplined and attentive to the materials, energy and waste involved in every process.',
+	},
+	{
+		title: 'Material Efficiency',
+		text: 'Packaging should use the material needed to protect a product effectively, while avoiding excess structure, weight and unused space.',
+	},
+	{
+		title: 'Customer-first Design',
+		text: 'Good packaging begins with a clear understanding of the product, its journey and the practical needs of the customer using it.',
+	},
+	{
+		title: 'Continuous Improvement',
+		text: 'We view better packaging as an ongoing process of observation, learning, testing and thoughtful refinement rather than a finished destination.',
+	},
+	{
+		title: 'Respect for Natural Resources',
+		text: 'Forest, water and material systems are connected. We aim to make decisions that recognise their value and encourage responsible use.',
+	},
+	{
+		title: 'Long-term Partnerships',
+		text: 'Meaningful progress depends on trust, openness and collaboration with customers, employees, suppliers and the wider packaging community.',
+	},
+];
+
+const aspirations = [
+	'Responsible growth',
+	'Sustainable manufacturing',
+	'Packaging innovation',
+	'Operational excellence',
+	'Employee development',
+	'Customer collaboration',
+	'Digital transformation',
+	'Resource optimisation',
+];
+
+const successMeasures = [
+	'Customer trust',
+	'Reduced avoidable waste',
+	'Consistent product protection',
+	'Employee growth',
+	'Long-term relationships',
+	'Responsible resource use',
+	'Continuous learning',
+];
+
+const commitments = [
+	'We will continue improving packaging design.',
+	'We will continue reducing avoidable waste.',
+	'We will support recyclable packaging.',
+	'We will invest in people.',
+	'We will build lasting customer relationships.',
+];
+---
+
+<BaseLayout
+	title="Our Vision | Polar Canvas"
+	description="Learn about Polar Canvas's long-term vision for responsible manufacturing, sustainable packaging and continuous improvement."
+>
+	<Header />
+
+	<main>
+		<section class="vision-hero">
+			<div class="container vision-hero-grid">
+				<div>
+					<p class="eyebrow">Our Vision</p>
+					<h1>Packaging with purpose.</h1>
+					<p class="lead vision-hero-lead">
+						We believe packaging should protect products, respect natural resources and create
+						long-term value for customers, society and the environment.
+					</p>
+				</div>
+
+				<div class="vision-cycle" aria-hidden="true">
+					<svg viewBox="0 0 540 440" role="presentation">
+						<path class="cycle-ring cycle-ring-outer" d="M93 221C93 121 174 40 274 40S455 121 455 221S374 402 274 402S93 321 93 221Z" />
+						<path class="cycle-ring cycle-ring-inner" d="M143 221C143 149 202 90 274 90S405 149 405 221S346 352 274 352S143 293 143 221Z" />
+						<path class="cycle-canopy cycle-canopy-one" d="M118 241C94 168 121 102 193 72C216 150 185 215 118 241Z" />
+						<path class="cycle-canopy cycle-canopy-two" d="M205 183C194 116 225 62 290 43C300 112 269 164 205 183Z" />
+						<path class="cycle-water" d="M23 352C131 269 214 339 306 240C376 164 443 153 527 121" />
+						<path class="cycle-fibre" d="M11 395C139 314 229 389 330 286C395 220 459 210 538 183" />
+						<path class="cycle-layer" d="M187 298L311 262L432 298L309 336L187 298Z" />
+						<path class="cycle-flute" d="M199 319C213 304 227 304 241 319S269 334 283 319S311 304 325 319S353 334 367 319S395 304 420 319" />
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space existence-section" aria-labelledby="existence-heading">
+			<div class="container editorial-two-column existence-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Why We Exist</p>
+					<h2 id="existence-heading">Why Polar Canvas exists</h2>
+				</div>
+				<div class="existence-copy">
+					<p>
+						Packaging is essential. It protects products, supports storage and transport, and helps
+						goods reach people in usable condition. That practical role gives packaging a meaningful
+						responsibility.
+					</p>
+					<p>
+						We believe packaging should continuously improve. Better design can reduce waste,
+						practical innovation can solve real supply-chain problems, and manufacturing can become
+						more disciplined in how it uses materials and resources.
+					</p>
+					<p>
+						Polar Canvas exists to take part in that progress—carefully, honestly and with a
+						long-term perspective.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space surface-muted principles-section" aria-labelledby="principles-heading">
+			<div class="container">
+				<div class="section-heading-group principles-heading">
+					<p class="eyebrow">Our Principles</p>
+					<h2 id="principles-heading">The ideas that guide our direction.</h2>
+				</div>
+
+				<ol class="feature-grid-three principles-grid">
+					{
+						principles.map(({ title, text }, index) => (
+							<li>
+								<span class="item-number">{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<p>{text}</p>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</section>
+
+		<section class="section-space surface-ocean ahead-section" aria-labelledby="ahead-heading">
+			<div class="container ahead-grid">
+				<div class="section-heading-group ahead-copy">
+					<p class="eyebrow">Where We Want to Go</p>
+					<h2 id="ahead-heading">Looking ahead</h2>
+					<p>
+						Over the next decade, we aspire to grow responsibly while strengthening the foundations
+						of a sustainable manufacturing enterprise. Our objective is to make steady progress in
+						packaging innovation, operational discipline and the careful use of resources.
+					</p>
+					<p>
+						This direction also depends on people and systems. Employee development, closer customer
+						collaboration and appropriate digital transformation can help decisions become more
+						informed, consistent and useful.
+					</p>
+				</div>
+
+				<ul class="aspiration-list">
+					{aspirations.map((aspiration, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{aspiration}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="section-space success-section" aria-labelledby="success-heading">
+			<div class="container">
+				<div class="section-heading-group success-heading">
+					<p class="eyebrow">What Success Means</p>
+					<h2 id="success-heading">Success is measured differently.</h2>
+					<p>
+						Financial resilience matters, but it is not the only measure of a responsible enterprise.
+						We also look toward the quality of the relationships, products, learning and resource
+						decisions that support progress over time.
+					</p>
+				</div>
+
+				<ul class="success-list">
+					{successMeasures.map((measure) => <li>{measure}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="section-space surface-forest commitment-section" aria-labelledby="commitment-heading">
+			<div class="container commitment-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Our Commitment</p>
+					<h2 id="commitment-heading">Our commitment</h2>
+					<p class="commitment-intro">
+						These statements describe the direction we intend to follow. They require consistent work,
+						review and accountability as the business develops.
+					</p>
+				</div>
+
+				<ol class="commitment-list">
+					{commitments.map((commitment, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{commitment}</li>)}
+				</ol>
+			</div>
+		</section>
+
+		<section class="cta-section-global vision-cta" aria-labelledby="vision-cta-heading">
+			<div class="container-narrow">
+				<p class="eyebrow">A shared responsibility</p>
+				<h2 id="vision-cta-heading">Join us on this journey.</h2>
+				<p>
+					We believe better packaging is achieved through collaboration, innovation and continuous
+					improvement.
+				</p>
+				<div class="vision-actions">
+					<a class="button button-primary" href="/sustainable-packaging">
+						Explore Sustainable Packaging
+					</a>
+					<a class="button button-outline" href="/eco-friendly-products">
+						Explore Eco-Friendly Products
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.vision-hero {
+		overflow: hidden;
+		background: var(--color-off-white);
+	}
+
+	.vision-hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+		align-items: center;
+		gap: clamp(3rem, 8vw, 8rem);
+		padding-block: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.vision-hero h1 {
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h1);
+		font-weight: 500;
+		letter-spacing: -0.045em;
+		line-height: 0.99;
+	}
+
+	.vision-hero-lead {
+		margin: 2rem 0 0;
+	}
+
+	.vision-cycle {
+		width: min(100%, 28rem);
+		margin-left: auto;
+	}
+
+	.vision-cycle svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.cycle-ring {
+		fill: none;
+		stroke: rgba(47, 111, 126, 0.18);
+	}
+
+	.cycle-ring-outer {
+		stroke-width: 1.5;
+	}
+
+	.cycle-ring-inner {
+		stroke-dasharray: 4 9;
+		stroke-width: 1;
+	}
+
+	.cycle-canopy-one {
+		fill: rgba(31, 77, 58, 0.84);
+	}
+
+	.cycle-canopy-two {
+		fill: rgba(110, 139, 116, 0.58);
+	}
+
+	.cycle-water,
+	.cycle-fibre,
+	.cycle-flute {
+		fill: none;
+		stroke-linecap: round;
+	}
+
+	.cycle-water {
+		stroke: var(--color-ocean);
+		stroke-width: 2.5;
+	}
+
+	.cycle-fibre {
+		stroke: var(--color-kraft);
+		stroke-width: 1.75;
+	}
+
+	.cycle-layer {
+		fill: rgba(216, 195, 165, 0.3);
+		stroke: var(--color-forest);
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.cycle-flute {
+		stroke: var(--color-ocean);
+		stroke-width: 2;
+	}
+
+	.existence-section {
+		background: var(--color-white);
+	}
+
+	.existence-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.72fr);
+	}
+
+	.existence-copy {
+		padding-top: 3.25rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.existence-copy p,
+	.ahead-copy > p:not(.eyebrow) {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 1.01rem;
+		line-height: 1.8;
+	}
+
+	.existence-copy p + p,
+	.ahead-copy > p + p {
+		margin-top: 1.35rem;
+	}
+
+	.principles-heading,
+	.success-heading {
+		margin-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.principles-grid {
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+		list-style: none;
+	}
+
+	.principles-grid li {
+		min-height: 17rem;
+		padding: 2rem clamp(1.25rem, 3vw, 2.5rem) 2.5rem 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.principles-grid li:not(:nth-child(3n + 1)) {
+		padding-left: clamp(1.25rem, 3vw, 2.5rem);
+		border-left: 1px solid var(--color-border);
+	}
+
+	.item-number,
+	.aspiration-list span,
+	.commitment-list span {
+		color: var(--color-moss);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.principles-grid h3 {
+		margin: 2rem 0 1rem;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h3);
+		font-weight: 500;
+		line-height: 1.25;
+	}
+
+	.principles-grid p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.94rem;
+		line-height: 1.75;
+	}
+
+	.ahead-grid,
+	.commitment-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(21rem, 0.62fr);
+		gap: clamp(4rem, 10vw, 9rem);
+	}
+
+	.ahead-section .section-heading-group h2 {
+		color: var(--color-forest-deep);
+	}
+
+	.ahead-copy > p:not(.eyebrow) {
+		margin-top: 1.5rem;
+		color: #4f6059;
+	}
+
+	.aspiration-list,
+	.commitment-list {
+		align-self: end;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid rgba(47, 111, 126, 0.24);
+		list-style: none;
+	}
+
+	.aspiration-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.aspiration-list li,
+	.commitment-list li {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: 0.65rem;
+		padding-block: 1rem;
+		border-bottom: 1px solid rgba(47, 111, 126, 0.24);
+		color: var(--color-forest-deep);
+		font-size: 0.9rem;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+
+	.aspiration-list li:nth-child(odd) {
+		padding-right: 1.25rem;
+	}
+
+	.aspiration-list li:nth-child(even) {
+		padding-left: 1.25rem;
+		border-left: 1px solid rgba(47, 111, 126, 0.24);
+	}
+
+	.success-list {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+		list-style: none;
+	}
+
+	.success-list li {
+		min-height: 8rem;
+		padding: 1.4rem;
+		border-right: 1px solid var(--color-border);
+		border-bottom: 1px solid var(--color-border);
+		color: var(--color-charcoal);
+		font-size: 0.92rem;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+
+	.success-list li:nth-child(4n + 1) {
+		padding-left: 0;
+	}
+
+	.success-list li:nth-child(4n) {
+		padding-right: 0;
+		border-right: 0;
+	}
+
+	.commitment-section {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.commitment-section::after {
+		position: absolute;
+		right: -8%;
+		bottom: -8rem;
+		width: min(46rem, 55vw);
+		height: 17rem;
+		border: 1px solid rgba(220, 236, 239, 0.16);
+		border-radius: 50% 50% 0 0;
+		content: '';
+		transform: rotate(-7deg);
+	}
+
+	.commitment-grid {
+		position: relative;
+		z-index: 1;
+	}
+
+	.commitment-section .section-heading-group h2 {
+		color: var(--color-off-white);
+	}
+
+	.commitment-intro {
+		max-width: 680px;
+		margin: 2rem 0 0;
+		color: rgba(247, 246, 242, 0.76);
+		font-size: var(--text-lead);
+		line-height: 1.8;
+	}
+
+	.commitment-list {
+		border-color: rgba(247, 246, 242, 0.18);
+	}
+
+	.commitment-list li {
+		border-color: rgba(247, 246, 242, 0.18);
+		color: var(--color-off-white);
+	}
+
+	.commitment-list span {
+		color: var(--color-kraft);
+	}
+
+	.vision-cta h2 {
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h2);
+		font-weight: 500;
+		letter-spacing: -0.035em;
+		line-height: 1.08;
+	}
+
+	.vision-cta p:not(.eyebrow) {
+		max-width: 640px;
+		margin: 1.5rem auto 0;
+		color: var(--color-muted);
+		line-height: 1.8;
+	}
+
+	.vision-actions {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.9rem;
+		margin-top: 2.25rem;
+	}
+
+	@media (max-width: 960px) {
+		.vision-hero-grid,
+		.ahead-grid,
+		.commitment-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.vision-hero-grid {
+			gap: 0;
+		}
+
+		.vision-cycle {
+			width: min(72%, 27rem);
+			margin: -1rem 0 0 auto;
+		}
+
+		.principles-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.principles-grid li:not(:nth-child(3n + 1)) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.principles-grid li:nth-child(even) {
+			padding-left: clamp(1.25rem, 3vw, 2.5rem);
+			border-left: 1px solid var(--color-border);
+		}
+	}
+
+	@media (max-width: 800px) {
+		.existence-copy {
+			padding-top: 2rem;
+		}
+
+		.success-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.success-list li:nth-child(n) {
+			padding: 1.25rem;
+			border-right: 1px solid var(--color-border);
+		}
+
+		.success-list li:nth-child(odd) {
+			padding-left: 0;
+		}
+
+		.success-list li:nth-child(even) {
+			padding-right: 0;
+			border-right: 0;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.vision-hero-grid {
+			padding-block: 2rem 0;
+		}
+
+		.vision-hero h1 {
+			font-size: clamp(2.9rem, 14vw, 4.25rem);
+		}
+
+		.vision-cycle {
+			width: 100%;
+		}
+
+		.principles-grid,
+		.aspiration-list,
+		.success-list {
+			grid-template-columns: 1fr;
+		}
+
+		.principles-grid li,
+		.principles-grid li:nth-child(even) {
+			min-height: auto;
+			padding: 1.75rem 0 2rem;
+			border-left: 0;
+		}
+
+		.aspiration-list li:nth-child(n),
+		.success-list li:nth-child(n) {
+			min-height: auto;
+			padding: 1rem 0;
+			border-right: 0;
+			border-left: 0;
+		}
+
+		.vision-actions {
+			align-items: stretch;
+			flex-direction: column;
+		}
+	}
+</style>

@@ -1,46 +1,64 @@
-# Astro Starter Kit: Basics
+# pc-org
+
+The source project for [polarcanvas.org](https://polarcanvas.org).
+
+## Purpose
+
+A sustainability-focused packaging knowledge and corporate website for Polar Canvas.
+
+## Technology
+
+- Astro
+- TypeScript
+- Plain CSS
+- Cloudflare Pages
+- GitHub
+
+The project is a static Astro site. Production builds are generated in `dist/`.
+
+## Requirements
+
+- Node.js 22.12.0 or later
+- npm
+
+## Local development
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The local development site is available at `http://localhost:4321` by default.
 
-## 🚀 Project Structure
+## Production build
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+npm run build
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Preview build
 
-## 🧞 Commands
+Run the production build first, then start the local preview server:
 
-All commands are run from the root of the project, from a terminal:
+```sh
+npm run build
+npm run preview
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Branch strategy
 
-## 👀 Want to learn more?
+- `main` — testing and staging
+- `production` — live production
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Cloudflare Pages should deploy `main` as a preview environment and `production` as the production environment. The `polarcanvas.org` custom domain must point only to the production deployment.
+
+## Release workflow
+
+1. Develop and test on `main`.
+2. Push `main`.
+3. Verify the staging deployment.
+4. Merge `main` into `production`.
+5. Push `production`.
+6. Verify the live website.
+
+Detailed deployment guidance and release checks are available in [docs/deployment.md](docs/deployment.md) and [docs/release-checklist.md](docs/release-checklist.md).

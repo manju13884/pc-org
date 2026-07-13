@@ -1,0 +1,495 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const costDrivers = [
+	{
+		title: 'Paper and fibre',
+		affects: 'Board grade, strength, weight and the material component of a corrugated package.',
+		changes: 'Pulp conditions, recovered-fibre availability, quality, energy, transport and demand can influence input costs.',
+		response: 'Review specifications, forecast requirements and match material performance carefully to each application.',
+	},
+	{
+		title: 'Energy',
+		affects: 'Paper production, corrugation, conversion, plant operations and transportation.',
+		changes: 'Fuel mix, electricity conditions, production demand and operating efficiency can change energy expenditure.',
+		response: 'Plan production efficiently, reduce avoidable processing and consider energy use throughout the supply chain.',
+	},
+	{
+		title: 'Labour',
+		affects: 'Machine operation, setup, quality control, packing, handling and administrative work.',
+		changes: 'Skills availability, wage conditions, product complexity and manual handling requirements vary over time.',
+		response: 'Improve work design, training, standardisation and appropriate automation without overlooking people or quality.',
+	},
+	{
+		title: 'Manufacturing efficiency',
+		affects: 'Setup time, production speed, material yield, waste, downtime and delivery reliability.',
+		changes: 'Order mix, run length, maintenance, planning and process variation influence manufacturing performance.',
+		response: 'Share demand information, standardise where practical and review process losses continuously.',
+	},
+	{
+		title: 'Printing and conversion',
+		affects: 'Artwork preparation, print setup, inks, cutting tools, folding, joining and finishing operations.',
+		changes: 'Graphic complexity, number of colours, run length, version changes and structural requirements affect conversion work.',
+		response: 'Specify print and finishing according to genuine communication, handling and performance needs.',
+	},
+	{
+		title: 'Logistics and freight',
+		affects: 'Movement of paper, board, finished packaging and packed products between facilities and markets.',
+		changes: 'Fuel, distance, route capacity, shipment frequency and vehicle utilisation influence freight cost.',
+		response: 'Improve order planning, package dimensions, load utilisation and coordination across locations.',
+	},
+	{
+		title: 'Packaging design',
+		affects: 'Material quantity, tooling, packing speed, protection, storage and transport performance.',
+		changes: 'Product revisions, new risks, testing results and supply-chain conditions can require specification changes.',
+		response: 'Involve packaging expertise early, test important changes and assess design through total-cost performance.',
+	},
+	{
+		title: 'Compliance and waste handling',
+		affects: 'Material choices, documentation, labelling, recovery responsibilities and end-of-life management.',
+		changes: 'Regulation, local systems, reporting expectations and recovery markets continue to develop.',
+		response: 'Monitor applicable requirements and favour clear, separable materials compatible with available systems.',
+	},
+];
+
+const globalForces = [
+	'International raw-material markets',
+	'Energy prices',
+	'Freight and shipping',
+	'Currency movements',
+	'Trade restrictions',
+	'Manufacturing capacity',
+	'Sustainability regulation',
+	'E-commerce activity',
+	'Supply-chain resilience',
+];
+
+const indianForces = [
+	'Growth in manufacturing',
+	'E-commerce and organised retail',
+	'Food and consumer-goods demand',
+	'Infrastructure and logistics',
+	'Regional manufacturing clusters',
+	'MSME packaging demand',
+	'Paper availability',
+	'Fuel and freight costs',
+	'Labour and automation',
+	'Regulatory and recycling expectations',
+];
+
+const totalCostFactors = [
+	'Packaging material cost',
+	'Product damage',
+	'Returns',
+	'Freight utilisation',
+	'Storage space',
+	'Packing labour',
+	'Handling efficiency',
+	'Customer complaints',
+	'Disposal and recycling',
+];
+
+const buyerSteps = [
+	'Review packaging specifications regularly',
+	'Compare total cost, not only unit price',
+	'Reduce unnecessary material',
+	'Standardise where practical',
+	'Improve demand forecasting',
+	'Share product and logistics data with suppliers',
+	'Test before large-scale adoption',
+	'Monitor paper, freight and energy trends',
+];
+
+const perspectivePoints = [
+	'Total-cost thinking',
+	'Customer-specific design',
+	'Material efficiency',
+	'Continuous improvement',
+];
+---
+
+<BaseLayout
+	title="Packaging Economics | Polar Canvas"
+	description="Understand the economic forces influencing packaging costs, raw materials, logistics, recycling and total packaging value in India and global markets."
+>
+	<Header />
+	<Breadcrumb
+		title="Packaging Economics"
+		parent={[
+			{ label: 'Home', href: '/' },
+			{ label: 'Knowledge Centre', href: '#' },
+		]}
+	/>
+
+	<main>
+		<section class="economics-hero">
+			<div class="container economics-hero-grid">
+				<div>
+					<p class="eyebrow">Packaging Economics</p>
+					<h1>Understanding the forces behind packaging cost, demand and value.</h1>
+					<p class="lead economics-hero-lead">
+						Packaging economics is shaped by raw materials, energy, logistics, manufacturing
+						capacity, regulation, consumer demand and the need to protect products efficiently.
+					</p>
+				</div>
+
+				<div class="economics-visual" aria-hidden="true">
+					<svg viewBox="0 0 560 440" role="presentation">
+						<path class="economics-ring economics-ring-outer" d="M91 220C91 119 173 37 274 37S457 119 457 220S375 403 274 403S91 321 91 220Z" />
+						<path class="economics-ring economics-ring-inner" d="M143 220C143 148 202 89 274 89S405 148 405 220S346 351 274 351S143 292 143 220Z" />
+						<path class="trade-flow trade-flow-one" d="M17 353C118 245 209 326 294 203C360 107 442 94 542 51" />
+						<path class="trade-flow trade-flow-two" d="M5 401C132 299 226 379 324 260C391 178 461 167 553 127" />
+						<path class="value-line" d="M118 259L188 208L250 239L325 146L401 177L470 92" />
+						<path class="value-point" d="M112 259H124M182 208H194M244 239H256M319 146H331M395 177H407M464 92H476" />
+						<path class="economics-layer" d="M173 309L302 272L429 309L301 348L173 309Z" />
+						<path class="economics-flute" d="M187 330C201 315 215 315 229 330S257 345 271 330S299 315 313 330S341 345 355 330S383 315 415 330" />
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space introduction-section" aria-labelledby="introduction-heading">
+			<div class="container editorial-two-column introduction-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Introduction</p>
+					<h2 id="introduction-heading">Why packaging economics matters</h2>
+					<blockquote>The lowest packaging price does not always produce the lowest total cost.</blockquote>
+				</div>
+				<div class="introduction-copy">
+					<p>
+						Packaging is more than a material purchase. It influences whether a product arrives
+						undamaged, how efficiently freight and warehouse space are used, and how much labour is
+						required for packing and handling.
+					</p>
+					<p>
+						It can also affect customer experience, compliance, waste management and the total
+						delivered cost of a product. Economic evaluation is therefore strongest when packaging
+						performance is considered across the full supply chain.
+					</p>
+					<ul class="inline-factor-list">
+						{totalCostFactors.map((factor) => <li>{factor}</li>)}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space surface-muted cost-section" aria-labelledby="cost-heading">
+			<div class="container">
+				<div class="section-heading-group section-intro">
+					<p class="eyebrow">The Packaging Cost Structure</p>
+					<h2 id="cost-heading">What influences packaging cost?</h2>
+					<p>
+						Cost is created by connected inputs and processes. A change in one area can influence
+						material selection, production, delivery or performance elsewhere.
+					</p>
+				</div>
+
+				<div class="cost-grid">
+					{
+						costDrivers.map(({ title, affects, changes, response }, index) => (
+							<article class="cost-item">
+								<span class="item-number">{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<dl>
+									<div><dt>What it affects</dt><dd>{affects}</dd></div>
+									<div><dt>Why it can change</dt><dd>{changes}</dd></div>
+									<div><dt>How businesses can respond</dt><dd>{response}</dd></div>
+								</dl>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space materials-section" aria-labelledby="materials-heading">
+			<div class="container split-section materials-grid">
+				<div class="section-heading-group materials-copy">
+					<p class="eyebrow">Raw Material Economics</p>
+					<h2 id="materials-heading">Paper, fibre and recycled material economics</h2>
+					<p>
+						Kraft paper is a major input in corrugated packaging. Its pricing can be influenced by
+						pulp, recovered-fibre availability, energy, transport and demand. The quality and supply
+						of recovered paper also affect the economics of recycled-fibre board.
+					</p>
+					<p>
+						Higher recycled content may involve performance trade-offs depending on product weight,
+						moisture, handling and stacking needs. Material selection should balance cost, strength,
+						recyclability and protection rather than optimising one factor alone.
+					</p>
+				</div>
+
+				<figure class="material-flow">
+					<svg viewBox="0 0 720 430" role="img" aria-labelledby="material-flow-title material-flow-description">
+						<title id="material-flow-title">Paper packaging material flow</title>
+						<desc id="material-flow-description">Forest or recovered fibre moves through paper production, corrugated board manufacturing and packaging use before recovery and recycling return fibre to production.</desc>
+						<path class="flow-loop" d="M105 127C180 48 313 35 411 75C523 121 592 226 568 324C548 403 431 411 354 369" />
+						<path class="flow-arrow" d="M374 386L354 369L381 360" />
+						<g class="flow-node"><circle cx="104" cy="128" r="53" /><text x="104" y="120" text-anchor="middle"><tspan x="104">Forest or</tspan><tspan x="104" dy="18">recovered fibre</tspan></text></g>
+						<g class="flow-node"><circle cx="294" cy="81" r="53" /><text x="294" y="75" text-anchor="middle"><tspan x="294">Paper</tspan><tspan x="294" dy="18">production</tspan></text></g>
+						<g class="flow-node"><circle cx="492" cy="147" r="53" /><text x="492" y="141" text-anchor="middle"><tspan x="492">Corrugated</tspan><tspan x="492" dy="18">board</tspan></text></g>
+						<g class="flow-node"><circle cx="553" cy="316" r="53" /><text x="553" y="310" text-anchor="middle"><tspan x="553">Packaging</tspan><tspan x="553" dy="18">use</tspan></text></g>
+						<g class="flow-node"><circle cx="354" cy="369" r="53" /><text x="354" y="363" text-anchor="middle"><tspan x="354">Recovery and</tspan><tspan x="354" dy="18">recycling</tspan></text></g>
+					</svg>
+					<figcaption>Material value can continue when fibre is collected, sorted and returned to suitable paper production.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="section-space surface-ocean global-section" aria-labelledby="global-heading">
+			<div class="container forces-grid">
+				<div class="section-heading-group forces-copy">
+					<p class="eyebrow">Global Packaging Economics</p>
+					<h2 id="global-heading">Global forces shaping packaging</h2>
+					<p>
+						Packaging supply chains connect fibre, paper, energy, production and transport across
+						markets. International raw-material conditions, energy prices, freight, currency
+						movements and trade restrictions can influence local input availability or replacement
+						costs.
+					</p>
+					<p>
+						Manufacturing capacity, sustainability regulation, e-commerce activity and supply-chain
+						resilience also shape demand and investment decisions. These global changes can affect
+						packaging costs in India indirectly through paper, fuel, equipment, transport and market
+						expectations.
+					</p>
+				</div>
+				<ul class="force-list">{globalForces.map((force, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{force}</li>)}</ul>
+			</div>
+		</section>
+
+		<section class="section-space india-section" aria-labelledby="india-heading">
+			<div class="container forces-grid india-grid">
+				<div class="section-heading-group forces-copy">
+					<p class="eyebrow">Indian Packaging Economics</p>
+					<h2 id="india-heading">The Indian packaging environment</h2>
+					<p>
+						India's packaging demand is influenced by expanding manufacturing, consumption,
+						logistics and e-commerce activity. Food and consumer goods, organised retail, industrial
+						production and MSMEs create different requirements across regions and product categories.
+					</p>
+					<p>
+						Infrastructure, regional manufacturing clusters, paper availability, fuel, freight,
+						labour and automation affect how packaging is produced and delivered. Regulatory and
+						recycling expectations add further considerations, with local conditions varying by
+						material, state, collection system and market.
+					</p>
+				</div>
+				<ul class="force-list india-force-list">{indianForces.map((force, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{force}</li>)}</ul>
+			</div>
+		</section>
+
+		<section class="section-space surface-muted total-cost-section" aria-labelledby="total-cost-heading">
+			<div class="container">
+				<div class="section-heading-group section-intro">
+					<p class="eyebrow">Total Cost of Packaging</p>
+					<h2 id="total-cost-heading">Looking beyond unit price</h2>
+					<p>Material price is visible, but damage, returns, unused freight capacity, storage, labour, handling, complaints and recovery can be equally important to the final economic outcome.</p>
+				</div>
+				<div class="option-comparison">
+					<article><span>Option A</span><h3>Lower box price</h3><p>A lower unit price may be offset by greater product movement, damage, filler use or wasted storage and transport space.</p></article>
+					<article><span>Option B</span><h3>Better-designed box</h3><p>A more suitable design may carry a higher unit price while contributing to lower damage and a more efficient total delivered cost.</p></article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space sizing-section" aria-labelledby="sizing-heading">
+			<div class="container split-section sizing-grid">
+				<div class="section-heading-group sizing-copy">
+					<p class="eyebrow">Economics of Right-Sized Packaging</p>
+					<h2 id="sizing-heading">Right-sized packaging can improve economics</h2>
+					<p>Less empty space may reduce material and filler, while better cube utilisation may improve storage and transport efficiency. Correct dimensions can also limit movement and damage.</p>
+					<p>Standardisation may support production efficiency, but it should not ignore product needs. Over-engineering adds avoidable cost; under-engineering can increase damage risk. Balanced design considers both.</p>
+				</div>
+				<figure class="balance-figure">
+					<svg viewBox="0 0 720 400" role="img" aria-labelledby="balance-title balance-description">
+						<title id="balance-title">Packaging design balance comparison</title>
+						<desc id="balance-description">Three diagrams compare an oversized package, an under-protected package and a balanced package fitted to the product with appropriate protection.</desc>
+						<g class="balance-option"><rect x="25" y="78" width="205" height="210" /><rect class="packed-product" x="89" y="142" width="78" height="72" /><path class="space-mark" d="M44 103H211M44 263H211" /><text x="127" y="330" text-anchor="middle">Oversized</text></g>
+						<g class="balance-option"><rect x="271" y="112" width="178" height="156" /><rect class="packed-product" x="321" y="151" width="78" height="72" /><path class="risk-mark" d="M286 126L305 145M305 126L286 145M415 234L434 253M434 234L415 253" /><text x="360" y="310" text-anchor="middle">Under-protected</text></g>
+						<g class="balance-option"><rect x="496" y="105" width="199" height="170" /><rect class="packed-product" x="556" y="151" width="78" height="72" /><path class="support-mark" d="M515 124H676V256H515Z" /><text x="595" y="317" text-anchor="middle">Balanced design</text></g>
+					</svg>
+					<figcaption>Economic performance depends on fit, protection and efficiency—not size reduction alone.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="section-space surface-ocean circular-section" aria-labelledby="circular-heading">
+			<div class="container editorial-two-column circular-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Circular Economy and Recycling</p>
+					<h2 id="circular-heading">The economics of circular packaging</h2>
+				</div>
+				<div class="circular-copy">
+					<p>Packaging can retain economic value after use when it can be collected, sorted and recycled. Clean and separable materials are generally easier to recover, while mixed-material structures may require more complex systems or have fewer recovery options.</p>
+					<p>Recovered fibre supports paper production, but recycling depends on collection, sorting, transport, material quality and market demand working together. Design for recycling can influence end-of-life value by making those processes more practical.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space buyer-section" aria-labelledby="buyer-heading">
+			<div class="container">
+				<div class="section-heading-group section-intro">
+					<p class="eyebrow">How Businesses Can Respond</p>
+					<h2 id="buyer-heading">Practical steps for packaging buyers</h2>
+				</div>
+				<ul class="buyer-list">{buyerSteps.map((step, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{step}</li>)}</ul>
+			</div>
+		</section>
+
+		<section class="section-space surface-forest perspective-section" aria-labelledby="perspective-heading">
+			<div class="container perspective-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Our Perspective</p>
+					<h2 id="perspective-heading">Packaging value comes from balance.</h2>
+					<p class="perspective-message">Polar Canvas believes packaging decisions should balance product protection, material efficiency, manufacturing practicality, logistics performance and cost. The objective is not simply to minimise the price of a box, but to improve the overall performance of packaging across the supply chain.</p>
+				</div>
+				<ul class="perspective-list">{perspectivePoints.map((point, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{point}</li>)}</ul>
+			</div>
+		</section>
+
+		<section class="section-space data-section" aria-labelledby="data-heading">
+			<div class="container-narrow data-note">
+				<p class="eyebrow">Sources and Data Principle</p>
+				<h2 id="data-heading">How we approach industry data</h2>
+				<p>Market data should identify its source and publication date because conditions change over time. Forecasts are estimates rather than guarantees, and regional experience can differ from national or global summaries. Future articles may reference recognised industry, government and trade sources when evidence is required; unsupported figures should not be presented as fact.</p>
+			</div>
+		</section>
+
+		<section class="cta-section-global economics-cta" aria-labelledby="economics-cta-heading">
+			<div class="container-narrow">
+				<p class="eyebrow">Connected Decisions</p>
+				<h2 id="economics-cta-heading">Better packaging decisions begin with better understanding.</h2>
+				<p>Material selection, design, logistics and economics should be considered together when evaluating packaging performance.</p>
+				<div class="economics-actions">
+					<a class="button button-primary" href="/packaging-trends">Explore Packaging Trends</a>
+					<a class="button button-outline" href="/sustainable-packaging">Learn About Sustainable Packaging</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.economics-hero { overflow: hidden; background: var(--color-off-white); }
+	.economics-hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr); align-items: center; gap: clamp(3rem, 8vw, 8rem); padding-block: clamp(2rem, 4vw, 3.5rem); }
+	.economics-hero h1 { max-width: 810px; margin: 0; color: var(--color-forest); font-family: var(--font-display); font-size: var(--text-h1); font-weight: 500; letter-spacing: -0.045em; line-height: 0.99; }
+	.economics-hero-lead { margin: 2rem 0 0; }
+	.economics-visual { width: min(100%, 28rem); margin-left: auto; }
+	.economics-visual svg, .material-flow svg, .balance-figure svg { display: block; width: 100%; height: auto; }
+	.economics-ring, .trade-flow, .value-line, .value-point, .economics-flute { fill: none; stroke-linecap: round; }
+	.economics-ring-outer { stroke: rgba(31, 77, 58, 0.2); stroke-width: 1.5; }
+	.economics-ring-inner { stroke: rgba(47, 111, 126, 0.2); stroke-dasharray: 4 9; }
+	.trade-flow-one { stroke: var(--color-forest); stroke-width: 2.5; }
+	.trade-flow-two { stroke: var(--color-ocean); stroke-width: 2; }
+	.value-line, .value-point { stroke: var(--color-moss); stroke-width: 2; }
+	.economics-layer { fill: rgba(216, 195, 165, 0.34); stroke: var(--color-forest); stroke-linejoin: round; stroke-width: 1.5; }
+	.economics-flute { stroke: var(--color-ocean); stroke-width: 2; }
+
+	.introduction-section { background: var(--color-white); }
+	.introduction-grid { grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.72fr); }
+	.introduction-copy { padding-top: 3.25rem; border-top: 1px solid var(--color-border); }
+	.introduction-copy > p, .materials-copy > p:not(.eyebrow), .forces-copy > p:not(.eyebrow), .sizing-copy > p:not(.eyebrow), .circular-copy p { margin: 0; color: var(--color-muted); font-size: 1.01rem; line-height: 1.8; }
+	.introduction-copy > p + p, .materials-copy > p + p, .forces-copy > p + p, .sizing-copy > p + p, .circular-copy p + p { margin-top: 1.35rem; }
+	blockquote { max-width: 31rem; margin: 2rem 0 0; padding: 1.2rem 0 1.2rem 1.4rem; border-left: 2px solid var(--color-ocean); color: var(--color-forest); font-family: var(--font-display); font-size: 1.35rem; line-height: 1.45; }
+	.inline-factor-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--color-border); list-style: none; }
+	.inline-factor-list li { padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); color: var(--color-charcoal); font-size: 0.82rem; }
+	.inline-factor-list li:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--color-border); }
+
+	.section-intro { margin-bottom: clamp(3rem, 6vw, 5rem); }
+	.cost-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--color-border); }
+	.cost-item { min-height: 31rem; padding: 2.25rem clamp(1.5rem, 4vw, 4rem) 3rem 0; border-bottom: 1px solid var(--color-border); }
+	.cost-item:nth-child(even) { padding-right: 0; padding-left: clamp(1.5rem, 4vw, 4rem); border-left: 1px solid var(--color-border); }
+	.item-number, .force-list span, .buyer-list span, .perspective-list span { color: var(--color-moss); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; }
+	.cost-item h3, .option-comparison h3 { margin: 2rem 0 1.25rem; color: var(--color-forest); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 500; line-height: 1.25; }
+	.cost-item dl { margin: 0; }
+	.cost-item dl > div { padding-block: 0.9rem; border-top: 1px solid var(--color-border); }
+	.cost-item dl > div:last-child { border-bottom: 1px solid var(--color-border); }
+	.cost-item dt { margin-bottom: 0.4rem; color: var(--color-ocean); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; }
+	.cost-item dd { margin: 0; color: var(--color-muted); font-size: 0.86rem; line-height: 1.65; }
+
+	.materials-grid, .sizing-grid { grid-template-columns: minmax(0, 0.82fr) minmax(24rem, 1fr); align-items: center; }
+	.materials-copy > p:not(.eyebrow), .sizing-copy > p:not(.eyebrow) { margin-top: 1.5rem; }
+	.material-flow, .balance-figure { margin: 0; }
+	.flow-loop, .flow-arrow { fill: none; stroke: var(--color-ocean); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+	.flow-node circle { fill: var(--color-off-white); stroke: var(--color-forest); stroke-width: 1.5; }
+	.flow-node text, .balance-option text { fill: var(--color-forest-deep); font-family: var(--font-body); font-size: 13px; font-weight: 700; }
+	.material-flow figcaption, .balance-figure figcaption { max-width: 35rem; margin: 1rem auto 0; color: var(--color-muted); font-size: 0.8rem; line-height: 1.6; text-align: center; }
+
+	.forces-grid, .perspective-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.62fr); gap: clamp(4rem, 10vw, 9rem); }
+	.global-section .section-heading-group h2 { color: var(--color-forest-deep); }
+	.forces-copy > p:not(.eyebrow) { margin-top: 1.5rem; color: #4f6059; }
+	.force-list, .perspective-list { align-self: end; margin: 0; padding: 0; border-top: 1px solid rgba(47, 111, 126, 0.24); list-style: none; }
+	.force-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.force-list li, .perspective-list li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.65rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(47, 111, 126, 0.24); color: var(--color-forest-deep); font-size: 0.86rem; font-weight: 600; line-height: 1.5; }
+	.force-list li:nth-child(odd) { padding-right: 1rem; }
+	.force-list li:nth-child(even) { padding-left: 1rem; border-left: 1px solid rgba(47, 111, 126, 0.24); }
+	.india-section { background: var(--color-white); }
+	.india-force-list { border-color: var(--color-border); }
+	.india-force-list li { border-color: var(--color-border); color: var(--color-charcoal); }
+
+	.option-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+	.option-comparison article { min-height: 17rem; padding: 2rem clamp(2rem, 5vw, 5rem) 2.5rem 0; }
+	.option-comparison article + article { padding-right: 0; padding-left: clamp(2rem, 5vw, 5rem); border-left: 1px solid var(--color-border); }
+	.option-comparison span { color: var(--color-ocean); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+	.option-comparison p { margin: 0; color: var(--color-muted); font-size: 0.94rem; line-height: 1.75; }
+
+	.balance-option > rect:first-child { fill: rgba(238, 231, 218, 0.48); stroke: var(--color-forest); stroke-width: 2; }
+	.packed-product { fill: var(--color-kraft); stroke: var(--color-forest-deep); stroke-width: 1.5; }
+	.space-mark { fill: none; stroke: var(--color-ocean); stroke-dasharray: 5 7; stroke-width: 1.5; }
+	.risk-mark { fill: none; stroke: var(--color-moss); stroke-width: 2; }
+	.support-mark { fill: none; stroke: var(--color-ocean); stroke-dasharray: 3 5; stroke-width: 1.5; }
+	.circular-section .section-heading-group h2 { color: var(--color-forest-deep); }
+	.circular-copy { padding-top: 3.25rem; border-top: 1px solid rgba(47, 111, 126, 0.24); }
+	.circular-copy p { color: #4f6059; }
+
+	.buyer-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 1px solid var(--color-border); list-style: none; }
+	.buyer-list li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; padding: 1rem 0; border-bottom: 1px solid var(--color-border); color: var(--color-charcoal); font-size: 0.92rem; font-weight: 600; }
+	.buyer-list li:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--color-border); }
+
+	.perspective-section { position: relative; overflow: hidden; }
+	.perspective-section::after { position: absolute; right: -8%; bottom: -8rem; width: min(46rem, 55vw); height: 17rem; border: 1px solid rgba(220, 236, 239, 0.16); border-radius: 50% 50% 0 0; content: ''; transform: rotate(-7deg); }
+	.perspective-grid { position: relative; z-index: 1; }
+	.perspective-section .section-heading-group h2 { color: var(--color-off-white); }
+	.perspective-message { max-width: 720px; margin: 2rem 0 0; color: rgba(247, 246, 242, 0.76); font-size: var(--text-lead); line-height: 1.8; }
+	.perspective-list { border-color: rgba(247, 246, 242, 0.18); }
+	.perspective-list li { border-color: rgba(247, 246, 242, 0.18); color: var(--color-off-white); }
+	.perspective-list span { color: var(--color-kraft); }
+
+	.data-section { background: var(--color-sand); }
+	.data-note h2, .economics-cta h2 { margin: 0; color: var(--color-forest); font-family: var(--font-display); font-size: var(--text-h2); font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; }
+	.data-note > p:last-child { margin: 1.75rem 0 0; color: var(--color-muted); font-size: 1rem; line-height: 1.8; }
+	.economics-cta p:not(.eyebrow) { max-width: 650px; margin: 1.5rem auto 0; color: var(--color-muted); line-height: 1.8; }
+	.economics-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.25rem; }
+
+	@media (max-width: 960px) {
+		.economics-hero-grid, .forces-grid, .perspective-grid { grid-template-columns: 1fr; }
+		.economics-hero-grid { gap: 0; }
+		.economics-visual { width: min(72%, 27rem); margin: -1rem 0 0 auto; }
+	}
+
+	@media (max-width: 800px) {
+		.introduction-copy, .circular-copy { padding-top: 2rem; }
+		.cost-grid { grid-template-columns: 1fr; }
+		.cost-item, .cost-item:nth-child(even) { min-height: auto; padding: 2rem 0 2.5rem; border-left: 0; }
+		.materials-grid, .sizing-grid { grid-template-columns: 1fr; }
+		.material-flow, .balance-figure { width: min(100%, 42rem); margin-inline: auto; }
+		.option-comparison { grid-template-columns: 1fr; }
+		.option-comparison article, .option-comparison article + article { min-height: auto; padding: 2rem 0 2.5rem; border-left: 0; }
+		.option-comparison article + article { border-top: 1px solid var(--color-border); }
+	}
+
+	@media (max-width: 600px) {
+		.economics-hero-grid { padding-block: 2rem 0; }
+		.economics-hero h1 { font-size: clamp(2.6rem, 13vw, 3.9rem); }
+		.economics-visual { width: 100%; }
+		.inline-factor-list, .force-list, .buyer-list { grid-template-columns: 1fr; }
+		.inline-factor-list li:nth-child(even), .force-list li:nth-child(n), .buyer-list li:nth-child(even) { padding-left: 0; border-left: 0; }
+		.economics-actions { align-items: stretch; flex-direction: column; }
+	}
+</style>

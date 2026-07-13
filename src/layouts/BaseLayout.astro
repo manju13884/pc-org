@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonical?: string;
+	ogTitle?: string;
+	ogDescription?: string;
+}
+
+const {
+	title = 'Polar Canvas',
+	description =
+		'Responsible, recyclable and resource-efficient packaging solutions for a circular economy.',
+	canonical,
+	ogTitle = title,
+	ogDescription = description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#1F4D3A" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Polar Canvas" />
+		<meta property="og:title" content={ogTitle} />
+		<meta property="og:description" content={ogDescription} />
+		{canonical && <link rel="canonical" href={canonical} />}
+		<link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<div class="site-shell">
+			<slot />
+		</div>
+	</body>
+</html>

@@ -1,0 +1,40 @@
+---
+const navigation = [
+	{ label: 'Home', href: '/' },
+	{ label: 'Sustainable Packaging', href: '/sustainable-packaging' },
+	{ label: 'Eco-Friendly Products', href: '/eco-friendly-products' },
+	{ label: 'Packaging Trends', href: '/packaging-trends' },
+	{ label: 'Packaging Economics', href: '/packaging-economics' },
+	{ label: 'Our Vision', href: '/our-vision' },
+];
+
+const normalizePath = (path: string) => (path === '/' ? path : path.replace(/\/+$/, ''));
+const currentPath = normalizePath(Astro.url.pathname);
+---
+
+<header class="site-header">
+	<div class="container header-inner">
+		<a class="brand" href="/" aria-label="Polar Canvas home">
+			<img
+				class="brand-logo"
+				src="/images/polar-canvas-logo-org.png"
+				alt="Polar Canvas"
+				width="1024"
+				height="514"
+			/>
+		</a>
+		<nav class="primary-navigation" aria-label="Primary navigation">
+			<ul class="nav-list">
+				{
+					navigation.map(({ label, href }) => (
+						<li>
+							<a href={href} aria-current={normalizePath(href) === currentPath ? 'page' : undefined}>
+								{label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>

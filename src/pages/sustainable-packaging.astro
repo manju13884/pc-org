@@ -1,0 +1,707 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const principles = [
+	{
+		title: 'Reduce Material Usage',
+		text: 'Use only the material required to protect a product effectively. Right-sizing and structural refinement can lower fibre consumption without compromising performance.',
+	},
+	{
+		title: 'Reuse Where Possible',
+		text: 'Design packaging to serve more than one useful cycle where the product and supply chain allow it. Reusable formats can reduce demand for single-use materials.',
+	},
+	{
+		title: 'Recycle Effectively',
+		text: 'Choose materials and constructions that are compatible with established recycling systems. Clear, simple material combinations make recovery easier at end of life.',
+	},
+	{
+		title: 'Use Renewable Materials',
+		text: 'Prioritise responsibly sourced, renewable inputs where they meet the required performance. Paper-based materials can support a more circular flow of resources.',
+	},
+	{
+		title: 'Optimise Packaging Design',
+		text: 'Match board grade, structure and dimensions to the product and its journey. Thoughtful engineering helps prevent both over-packaging and avoidable product damage.',
+	},
+	{
+		title: 'Reduce Transport Impact',
+		text: 'Efficient pack dimensions improve pallet, vehicle and storage utilisation. Lower weight and less empty space can reduce the resources used throughout distribution.',
+	},
+];
+
+const considerations = [
+	'Material selection',
+	'Product protection',
+	'Recyclability',
+	'Reusability',
+	'Resource efficiency',
+	'Transportation efficiency',
+	'End-of-life disposal',
+];
+
+const benefits = [
+	'Reduced material consumption',
+	'Lower product damage',
+	'Improved transport efficiency',
+	'Better brand perception',
+	'Easier recycling',
+	'Compliance with sustainability expectations',
+	'Potential cost savings through right-sized packaging',
+	'Reduced dependence on plastic packaging',
+];
+
+const approachPoints = [
+	'Right-sized packaging',
+	'Recyclable material choices',
+	'Waste reduction in manufacturing',
+	'Continuous packaging improvement',
+];
+---
+
+<BaseLayout
+	title="Sustainable Packaging | Polar Canvas"
+	description="Learn how sustainable packaging reduces waste, improves recyclability and supports efficient, environmentally responsible product protection."
+>
+	<Header />
+	<Breadcrumb title="Sustainable Packaging" parent={{ label: 'Home', href: '/' }} />
+
+	<main>
+		<section class="content-hero">
+			<div class="container content-hero-grid">
+				<div class="content-hero-copy">
+					<p class="eyebrow">Sustainable Packaging</p>
+					<h1>Smarter Packaging. Lower Environmental Impact.</h1>
+					<p class="lead">
+						Sustainable packaging is designed to protect products while reducing material waste,
+						improving recyclability and supporting a circular economy.
+					</p>
+				</div>
+
+				<div class="flow-visual" aria-hidden="true">
+					<svg viewBox="0 0 560 430" role="presentation">
+						<path class="flow-line flow-line-one" d="M12 345C118 207 190 286 281 174C361 76 446 83 548 24" />
+						<path class="flow-line flow-line-two" d="M4 397C117 275 220 364 314 230C379 137 463 136 558 77" />
+						<path class="flow-line flow-line-three" d="M2 273C98 153 185 215 264 111C331 23 431 26 548 1" />
+						<path class="canopy canopy-one" d="M98 274C80 194 105 119 182 82C211 168 179 241 98 274Z" />
+						<path class="canopy canopy-two" d="M241 199C231 121 266 54 341 26C358 109 320 174 241 199Z" />
+						<path class="water-shape" d="M53 388C174 314 270 350 365 267C423 217 477 190 557 177V430H0C3 414 22 400 53 388Z" />
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="content-section definition-section" aria-labelledby="definition-heading">
+			<div class="container editorial-grid">
+				<div class="section-heading-block">
+					<p class="eyebrow">A complete system</p>
+					<h2 id="definition-heading">What is Sustainable Packaging?</h2>
+					<p>
+						Sustainable packaging considers the full life of a pack—from the resources used to
+						make it and the protection it provides, through distribution, recovery and responsible
+						disposal.
+					</p>
+				</div>
+
+				<ul class="consideration-list" aria-label="Sustainable packaging considerations">
+					{considerations.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{item}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="content-section principles-section" aria-labelledby="principles-heading">
+			<div class="container">
+				<div class="section-intro">
+					<p class="eyebrow">Design with intent</p>
+					<h2 id="principles-heading">Core Principles</h2>
+				</div>
+
+				<ol class="principles-grid">
+					{
+						principles.map(({ title, text }, index) => (
+							<li>
+								<span class="principle-number">{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<p>{text}</p>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</section>
+
+		<section class="content-section corrugated-section" aria-labelledby="corrugated-heading">
+			<div class="container split-grid">
+				<div class="corrugated-copy">
+					<p class="eyebrow">Paper-based performance</p>
+					<h2 id="corrugated-heading">Why Corrugated Packaging Matters</h2>
+					<p>
+						Corrugated packaging is paper-based, widely recyclable and can include recycled fibre.
+						Its lightweight structure can provide strong protection with less weight than many rigid
+						alternatives.
+					</p>
+					<p>
+						Because it can be customised around the product, well-designed corrugated packaging can
+						reduce damage, excess material and empty space. Correct box dimensions also improve
+						transport and storage efficiency, helping to reduce waste across the supply chain.
+					</p>
+				</div>
+
+				<div class="corrugated-visual" aria-hidden="true">
+					<svg viewBox="0 0 520 380" role="presentation">
+						<path class="sheet sheet-top" d="M32 94L260 26L488 94L260 164L32 94Z" />
+						<path class="flute" d="M42 137C65 108 88 108 111 137S157 166 180 137S226 108 249 137S295 166 318 137S364 108 387 137S433 166 478 137" />
+						<path class="sheet sheet-middle" d="M32 174L260 106L488 174L260 244L32 174Z" />
+						<path class="flute flute-lower" d="M42 219C65 190 88 190 111 219S157 248 180 219S226 190 249 219S295 248 318 219S364 190 387 219S433 248 478 219" />
+						<path class="sheet sheet-bottom" d="M32 256L260 188L488 256L260 326L32 256Z" />
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="content-section benefits-section" aria-labelledby="benefits-heading">
+			<div class="container benefits-grid">
+				<div class="section-heading-block">
+					<p class="eyebrow">Commercial value</p>
+					<h2 id="benefits-heading">Benefits for Businesses</h2>
+					<p>
+						Better packaging decisions can support environmental goals while improving protection,
+						logistics and resource efficiency.
+					</p>
+				</div>
+
+				<ul class="benefits-list">
+					{benefits.map((benefit) => <li>{benefit}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="content-section approach-section" aria-labelledby="approach-heading">
+			<div class="container approach-grid">
+				<div>
+					<p class="eyebrow">Responsible by design</p>
+					<h2 id="approach-heading">Our Approach at Polar Canvas</h2>
+					<p class="approach-lead">
+						Polar Canvas aims to develop responsible packaging solutions by combining material
+						efficiency, customer-specific design, manufacturing discipline and continuous
+						improvement. Our goal is to help customers protect their products while reducing
+						unnecessary packaging waste.
+					</p>
+				</div>
+
+				<ul class="approach-list">
+					{approachPoints.map((point) => <li>{point}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="content-section cta-section" aria-labelledby="cta-heading">
+			<div class="container cta-inner">
+				<p class="eyebrow">Continuous progress</p>
+				<h2 id="cta-heading">Moving Toward Better Packaging</h2>
+				<p>
+					Every improvement in material use, box design, recyclability and logistics contributes
+					to a more responsible packaging system.
+				</p>
+				<div class="content-actions">
+					<a class="content-button content-button-primary" href="/eco-friendly-products">Explore Eco-Friendly Products</a>
+					<a class="content-button content-button-secondary" href="/our-vision">Read Our Vision</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.content-hero {
+		position: relative;
+		overflow: hidden;
+		background: var(--warm-off-white);
+	}
+
+	.content-hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+		align-items: center;
+		gap: clamp(3rem, 8vw, 8rem);
+		padding-block: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.content-hero-copy {
+		position: relative;
+		z-index: 1;
+	}
+
+	.eyebrow {
+		margin: 0 0 1.25rem;
+		color: var(--ocean-blue);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		line-height: 1.5;
+		text-transform: uppercase;
+	}
+
+	.content-hero h1,
+	.content-section h2 {
+		margin: 0;
+		color: var(--forest-green);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-weight: 500;
+		letter-spacing: -0.035em;
+	}
+
+	.content-hero h1 {
+		max-width: 760px;
+		font-size: clamp(3rem, 5.8vw, 5.75rem);
+		line-height: 0.98;
+	}
+
+	.lead {
+		max-width: 660px;
+		margin: 2rem 0 0;
+		color: var(--muted-charcoal);
+		font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+		line-height: 1.75;
+	}
+
+	.flow-visual {
+		position: relative;
+		width: min(100%, 28rem);
+		margin-left: auto;
+	}
+
+	.flow-visual::before {
+		position: absolute;
+		inset: 10% 4% 2% 14%;
+		border: 1px solid rgba(47, 111, 126, 0.16);
+		border-radius: 50% 50% 44% 56% / 58% 38% 62% 42%;
+		content: '';
+	}
+
+	.flow-visual svg {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.flow-line {
+		fill: none;
+		stroke-linecap: round;
+	}
+
+	.flow-line-one {
+		stroke: rgba(47, 111, 126, 0.72);
+		stroke-width: 3;
+	}
+
+	.flow-line-two {
+		stroke: rgba(110, 139, 116, 0.55);
+		stroke-width: 2;
+	}
+
+	.flow-line-three {
+		stroke: rgba(216, 195, 165, 0.9);
+		stroke-width: 1.5;
+	}
+
+	.canopy-one {
+		fill: rgba(31, 77, 58, 0.88);
+	}
+
+	.canopy-two {
+		fill: rgba(110, 139, 116, 0.64);
+	}
+
+	.water-shape {
+		fill: rgba(220, 236, 239, 0.75);
+	}
+
+	.content-section {
+		padding-block: clamp(5rem, 9vw, 9rem);
+	}
+
+	.content-section h2 {
+		max-width: 720px;
+		font-size: clamp(2.35rem, 4vw, 4rem);
+		line-height: 1.08;
+	}
+
+	.section-heading-block > p:last-child,
+	.corrugated-copy p,
+	.cta-inner > p {
+		color: var(--muted-charcoal);
+		font-size: 1.02rem;
+		line-height: 1.8;
+	}
+
+	.section-heading-block > p:last-child {
+		max-width: 570px;
+		margin: 1.75rem 0 0;
+	}
+
+	.editorial-grid,
+	.benefits-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 0.75fr);
+		justify-content: space-between;
+		gap: clamp(4rem, 10vw, 9rem);
+	}
+
+	.consideration-list {
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--line-colour);
+		list-style: none;
+	}
+
+	.consideration-list li {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		align-items: center;
+		gap: 1rem;
+		padding-block: 1rem;
+		border-bottom: 1px solid var(--line-colour);
+		color: var(--charcoal);
+		font-size: 1rem;
+	}
+
+	.consideration-list span,
+	.principle-number {
+		color: var(--moss-green);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	.principles-section {
+		background: #f0f3ef;
+	}
+
+	.section-intro {
+		margin-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.principles-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--line-colour);
+		list-style: none;
+	}
+
+	.principles-grid li {
+		min-height: 18rem;
+		padding: 2rem clamp(1.25rem, 3vw, 2.5rem) 2.5rem 0;
+		border-bottom: 1px solid var(--line-colour);
+	}
+
+	.principles-grid li:not(:nth-child(3n + 1)) {
+		padding-left: clamp(1.25rem, 3vw, 2.5rem);
+		border-left: 1px solid var(--line-colour);
+	}
+
+	.principles-grid h3 {
+		margin: 2rem 0 1rem;
+		color: var(--forest-green);
+		font-size: 1.15rem;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.principles-grid p {
+		margin: 0;
+		color: var(--muted-charcoal);
+		font-size: 0.94rem;
+		line-height: 1.75;
+	}
+
+	.corrugated-section {
+		background: var(--kraft-soft);
+	}
+
+	.split-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 0.8fr);
+		align-items: center;
+		gap: clamp(4rem, 9vw, 8rem);
+	}
+
+	.corrugated-copy p {
+		max-width: 620px;
+		margin: 1.5rem 0 0;
+	}
+
+	.corrugated-visual {
+		padding: clamp(1rem, 3vw, 2.5rem);
+	}
+
+	.corrugated-visual svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.sheet {
+		stroke: var(--forest-green);
+		stroke-linejoin: round;
+		stroke-width: 2;
+	}
+
+	.sheet-top {
+		fill: rgba(216, 195, 165, 0.55);
+	}
+
+	.sheet-middle {
+		fill: rgba(247, 246, 242, 0.72);
+	}
+
+	.sheet-bottom {
+		fill: rgba(110, 139, 116, 0.18);
+	}
+
+	.flute {
+		fill: none;
+		stroke: var(--ocean-blue);
+		stroke-linecap: round;
+		stroke-width: 3;
+	}
+
+	.flute-lower {
+		stroke: var(--moss-green);
+	}
+
+	.benefits-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 2.5rem;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--line-colour);
+		list-style: none;
+	}
+
+	.benefits-list li {
+		position: relative;
+		padding: 1.05rem 0 1.05rem 1.6rem;
+		border-bottom: 1px solid var(--line-colour);
+		color: var(--charcoal);
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	.benefits-list li::before {
+		position: absolute;
+		top: 1.45rem;
+		left: 0;
+		width: 0.55rem;
+		height: 0.3rem;
+		border-bottom: 2px solid var(--ocean-blue);
+		border-left: 2px solid var(--ocean-blue);
+		content: '';
+		transform: rotate(-45deg);
+	}
+
+	.approach-section {
+		position: relative;
+		overflow: hidden;
+		background: var(--soft-water-blue);
+	}
+
+	.approach-section::after {
+		position: absolute;
+		right: -8%;
+		bottom: -8rem;
+		width: 48%;
+		height: 17rem;
+		border: 1px solid rgba(47, 111, 126, 0.22);
+		border-radius: 50% 50% 0 0;
+		content: '';
+		transform: rotate(-8deg);
+	}
+
+	.approach-grid {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.55fr);
+		gap: clamp(4rem, 10vw, 9rem);
+	}
+
+	.approach-lead {
+		max-width: 720px;
+		margin: 2rem 0 0;
+		color: #374c46;
+		font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+		line-height: 1.8;
+	}
+
+	.approach-list {
+		align-self: end;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid rgba(31, 77, 58, 0.22);
+		list-style: none;
+	}
+
+	.approach-list li {
+		padding-block: 1rem;
+		border-bottom: 1px solid rgba(31, 77, 58, 0.22);
+		color: var(--forest-green);
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.cta-section {
+		background: var(--forest-green);
+		color: var(--warm-off-white);
+	}
+
+	.cta-inner {
+		max-width: 880px;
+		text-align: center;
+	}
+
+	.cta-section .eyebrow {
+		color: var(--kraft-beige);
+	}
+
+	.cta-section h2 {
+		margin-inline: auto;
+		color: var(--warm-off-white);
+	}
+
+	.cta-inner > p {
+		max-width: 660px;
+		margin: 1.75rem auto 0;
+		color: rgba(247, 246, 242, 0.78);
+	}
+
+	.content-actions {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 1rem;
+		margin-top: 2.25rem;
+	}
+
+	.content-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 3rem;
+		padding: 0.75rem 1.3rem;
+		border: 1px solid var(--kraft-beige);
+		border-radius: 0.15rem;
+		font-size: 0.9rem;
+		font-weight: 700;
+		text-decoration: none;
+		transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+	}
+
+	.content-button-primary {
+		background: var(--kraft-beige);
+		color: var(--forest-green);
+	}
+
+	.content-button-primary:hover,
+	.content-button-primary:focus-visible {
+		border-color: var(--warm-off-white);
+		background: var(--warm-off-white);
+	}
+
+	.content-button-secondary {
+		background: transparent;
+		color: var(--warm-off-white);
+	}
+
+	.content-button-secondary:hover,
+	.content-button-secondary:focus-visible {
+		background: rgba(247, 246, 242, 0.1);
+	}
+
+	@media (max-width: 960px) {
+		.content-hero-grid,
+		.editorial-grid,
+		.benefits-grid,
+		.split-grid,
+		.approach-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.content-hero-grid {
+			gap: 1rem;
+			padding-bottom: 3rem;
+		}
+
+		.flow-visual {
+			width: min(72%, 27rem);
+			margin: -2rem 0 0 auto;
+		}
+
+		.principles-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.principles-grid li:not(:nth-child(3n + 1)) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.principles-grid li:nth-child(even) {
+			padding-left: clamp(1.25rem, 4vw, 2.5rem);
+			border-left: 1px solid var(--line-colour);
+		}
+
+		.corrugated-visual {
+			width: min(100%, 34rem);
+			margin-inline: auto;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.content-hero-grid {
+			padding-block: 2rem 0;
+		}
+
+		.content-hero h1 {
+			font-size: clamp(2.65rem, 13vw, 4rem);
+		}
+
+		.flow-visual {
+			width: 100%;
+			margin-top: -1rem;
+		}
+
+		.content-section {
+			padding-block: 4.5rem;
+		}
+
+		.principles-grid,
+		.benefits-list {
+			grid-template-columns: 1fr;
+		}
+
+		.principles-grid li,
+		.principles-grid li:nth-child(even) {
+			min-height: auto;
+			padding: 1.75rem 0 2rem;
+			border-left: 0;
+		}
+
+		.content-actions {
+			align-items: stretch;
+			flex-direction: column;
+		}
+
+		.content-button {
+			width: 100%;
+		}
+	}
+</style>

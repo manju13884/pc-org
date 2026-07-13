@@ -1,0 +1,136 @@
+---
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface ParentLink {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	title: string;
+	description: string;
+	eyebrow: string;
+	heading: string;
+	lead: string;
+	breadcrumbTitle?: string;
+	parent?: ParentLink | ParentLink[];
+	canonical?: string;
+	ogTitle?: string;
+	ogDescription?: string;
+}
+
+const {
+	title,
+	description,
+	eyebrow,
+	heading,
+	lead,
+	breadcrumbTitle = eyebrow,
+	parent = { label: 'Home', href: '/' },
+	canonical,
+	ogTitle,
+	ogDescription,
+} = Astro.props;
+
+const hasHeroVisual = Astro.slots.has('hero-visual');
+---
+
+<BaseLayout
+	{title}
+	{description}
+	{canonical}
+	{ogTitle}
+	{ogDescription}
+>
+	<Header />
+	<Breadcrumb title={breadcrumbTitle} {parent} />
+
+	<main>
+		<section class="content-template-hero">
+			<div class:list={['container', 'content-template-hero-grid', { 'has-visual': hasHeroVisual }]}>
+				<div>
+					<p class="eyebrow">{eyebrow}</p>
+					<h1>{heading}</h1>
+					<p class="lead content-template-lead">{lead}</p>
+				</div>
+				{hasHeroVisual && <div class="content-template-visual"><slot name="hero-visual" /></div>}
+			</div>
+		</section>
+
+		{Astro.slots.has('intro') && <section class="section-space"><slot name="intro" /></section>}
+		{Astro.slots.has('editorial') && <section class="section-space surface-muted"><slot name="editorial" /></section>}
+		{Astro.slots.has('features') && <section class="section-space"><slot name="features" /></section>}
+		{Astro.slots.has('insight') && <section class="section-space surface-ocean"><slot name="insight" /></section>}
+		{Astro.slots.has('cta') && <section class="cta-section-global surface-forest"><slot name="cta" /></section>}
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.content-template-hero {
+		overflow: hidden;
+		background: var(--color-off-white);
+	}
+
+	.content-template-hero-grid {
+		max-width: var(--layout-narrow);
+		padding-block: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.content-template-hero-grid.has-visual {
+		display: grid;
+		max-width: none;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+		align-items: center;
+		gap: clamp(3rem, 8vw, 8rem);
+	}
+
+	h1 {
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h1);
+		font-weight: 500;
+		letter-spacing: -0.045em;
+		line-height: 0.99;
+	}
+
+	.content-template-lead {
+		margin: 2rem 0 0;
+	}
+
+	.content-template-visual {
+		width: min(100%, 28rem);
+		margin-left: auto;
+	}
+
+	@media (max-width: 960px) {
+		.content-template-hero-grid.has-visual {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+
+		.content-template-visual {
+			width: min(72%, 27rem);
+			margin: -1rem 0 0 auto;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.content-template-hero-grid {
+			padding-block: 2rem 0;
+		}
+
+		h1 {
+			font-size: clamp(2.65rem, 13.5vw, 4rem);
+		}
+
+		.content-template-visual {
+			width: 100%;
+		}
+	}
+</style>

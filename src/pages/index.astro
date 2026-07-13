@@ -1,11 +1,677 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const focusAreas = [
+	{
+		title: 'Sustainable Materials',
+		text: 'Prioritising recyclable, renewable and responsibly selected materials that meet the performance needs of each product.',
+	},
+	{
+		title: 'Smarter Packaging Design',
+		text: 'Balancing protection, material efficiency and logistics through structures designed around the product and its journey.',
+	},
+	{
+		title: 'Circular Thinking',
+		text: 'Considering recovery, recycling and continued material value from the earliest stages of packaging development.',
+	},
+];
+
+const insights = [
+	{
+		title: 'Sustainable Packaging',
+		text: 'Understand the principles that reduce waste, improve recyclability and support responsible product protection.',
+		href: '/sustainable-packaging',
+		linkLabel: 'Explore sustainable packaging',
+	},
+	{
+		title: 'Packaging Trends',
+		text: 'Follow the materials, technologies and expectations shaping the next generation of packaging systems.',
+		href: '/packaging-trends',
+		linkLabel: 'Explore packaging trends',
+	},
+	{
+		title: 'Packaging Economics',
+		text: 'Consider how material choices, damage reduction and logistics influence the full cost of packaging.',
+		href: '/packaging-economics',
+		linkLabel: 'Explore packaging economics',
+	},
+];
+
+const visionPoints = [
+	'Material efficiency',
+	'Customer-specific design',
+	'Manufacturing discipline',
+	'Continuous improvement',
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+	title="Polar Canvas | Responsible Packaging Solutions"
+	description="Polar Canvas develops responsible, recyclable and resource-efficient packaging solutions that protect products, reduce waste and support a circular economy."
+>
+	<Header />
+
+	<main>
+		<section class="home-hero">
+			<div class="container home-hero-grid">
+				<div class="home-hero-copy">
+					<p class="eyebrow">Sustainable Packaging for a Changing World</p>
+					<h1>Packaging Progress. Protecting the Planet.</h1>
+					<p class="lead home-hero-lead">
+						Polar Canvas is working toward responsible, recyclable and resource-efficient packaging
+						solutions that protect products, reduce waste and support a circular economy.
+					</p>
+					<div class="home-actions">
+						<a class="button button-primary" href="/sustainable-packaging">
+							Explore Sustainable Packaging
+						</a>
+						<a class="button button-outline" href="/our-vision">Our Vision</a>
+					</div>
+				</div>
+
+				<div class="hero-system-visual" aria-hidden="true">
+					<svg viewBox="0 0 590 540" role="presentation">
+						<path class="hero-canopy hero-canopy-back" d="M146 276C103 182 142 85 244 39C270 148 232 235 146 276Z" />
+						<path class="hero-canopy hero-canopy-front" d="M86 323C42 237 69 153 162 116C199 210 169 290 86 323Z" />
+						<path class="hero-flow hero-flow-one" d="M17 447C126 304 242 408 336 254C403 144 475 135 577 92" />
+						<path class="hero-flow hero-flow-two" d="M4 493C142 365 257 466 365 312C428 223 498 213 590 174" />
+						<path class="hero-fibre" d="M95 380C186 303 268 327 342 225C410 130 483 106 573 73" />
+						<path class="hero-water" d="M0 449C108 388 196 421 282 366C379 304 459 285 590 299V540H0V449Z" />
+						<g class="hero-corrugated">
+							<path d="M247 407L397 365L544 407L397 451L247 407Z" />
+							<path class="hero-flute" d="M261 429C277 412 293 412 309 429S341 446 357 429S389 412 405 429S437 446 453 429S485 412 531 429" />
+							<path d="M247 455L397 413L544 455L397 499L247 455Z" />
+						</g>
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space purpose-section" aria-labelledby="purpose-heading">
+			<div class="container editorial-two-column purpose-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Why Packaging Must Change</p>
+					<h2 id="purpose-heading">Better protection with less environmental impact.</h2>
+				</div>
+				<div class="purpose-copy">
+					<p>
+						Packaging has a vital role: it must protect products through handling, storage and
+						distribution. When protection is well designed, it also prevents the material and energy
+						waste caused by damaged goods.
+					</p>
+					<p>
+						The opportunity is to achieve that protection with better material choices, less excess,
+						more efficient logistics and a clear route to recycling or responsible recovery.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space surface-muted focus-section" aria-labelledby="focus-heading">
+			<div class="container">
+				<div class="section-heading-group focus-heading">
+					<p class="eyebrow">Where progress begins</p>
+					<h2 id="focus-heading">Three focus areas for better outcomes.</h2>
+				</div>
+				<ol class="feature-grid-three focus-grid">
+					{
+						focusAreas.map(({ title, text }, index) => (
+							<li>
+								<span>{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<p>{text}</p>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</section>
+
+		<section class="section-space systems-section" aria-labelledby="systems-heading">
+			<div class="container split-section systems-grid">
+				<div class="systems-visual" aria-hidden="true">
+					<svg viewBox="0 0 560 470" role="presentation">
+						<path class="system-ring system-ring-one" d="M82 243C82 134 170 46 279 46S476 134 476 243S388 440 279 440S82 352 82 243Z" />
+						<path class="system-ring system-ring-two" d="M132 243C132 162 198 96 279 96S426 162 426 243S360 390 279 390S132 324 132 243Z" />
+						<path class="system-land" d="M42 309C145 241 219 284 292 196C357 118 433 100 529 82" />
+						<path class="system-water" d="M23 380C130 302 223 362 306 279C375 210 445 199 540 173" />
+						<path class="system-layer" d="M117 326L279 278L442 326L279 376L117 326Z" />
+						<path class="system-flute" d="M128 352C146 332 164 332 182 352S218 372 236 352S272 332 290 352S326 372 344 352S380 332 398 352S434 372 452 352" />
+					</svg>
+				</div>
+
+				<div class="systems-copy section-heading-group">
+					<p class="eyebrow">Forest, Water and Packaging</p>
+					<h2 id="systems-heading">Connected systems. Shared responsibility.</h2>
+					<p>
+						Paper-based packaging begins with forest resources and depends on healthy water systems,
+						responsible sourcing and disciplined manufacturing. Each decision affects the resources
+						that enter the packaging cycle.
+					</p>
+					<p>
+						Efficient design, recovery and recycling help fibre remain useful for longer. This links
+						product protection with a broader responsibility to use materials carefully and support
+						more circular flows.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space insights-section surface-ocean" aria-labelledby="insights-heading">
+			<div class="container">
+				<div class="section-heading-group insights-heading">
+					<p class="eyebrow">Packaging Insights</p>
+					<h2 id="insights-heading">Knowledge for better packaging decisions.</h2>
+				</div>
+				<div class="feature-grid-three insights-grid">
+					{
+						insights.map(({ title, text, href, linkLabel }, index) => (
+							<article>
+								<span class="insight-number">{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<p>{text}</p>
+								<a class="text-link" href={href} aria-label={linkLabel}>
+									{href === '#' ? 'Coming soon' : 'Read more'}
+								</a>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space vision-section" aria-labelledby="vision-heading">
+			<div class="container vision-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Our Direction</p>
+					<h2 id="vision-heading">Building a responsible packaging enterprise.</h2>
+					<p class="vision-message">
+						Polar Canvas aspires to become a recognised leader in sustainable corrugated and
+						paper-based packaging by combining responsible manufacturing, customer-focused
+						innovation, operational discipline and environmental accountability.
+					</p>
+				</div>
+
+				<ul class="vision-points">
+					{visionPoints.map((point, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{point}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="cta-section-global surface-forest home-cta" aria-labelledby="home-cta-heading">
+			<div class="container-narrow">
+				<p class="eyebrow">Responsible progress</p>
+				<h2 id="home-cta-heading">Moving toward better packaging.</h2>
+				<p>
+					Every improvement in material use, design, recyclability and logistics contributes to a
+					more responsible packaging system.
+				</p>
+				<div class="home-actions home-cta-actions">
+					<a class="button button-primary" href="/sustainable-packaging">
+						Explore Sustainable Packaging
+					</a>
+					<a class="button button-outline" href="#">Contact Polar Canvas</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.home-hero {
+		position: relative;
+		overflow: hidden;
+		background: var(--color-off-white);
+	}
+
+	.home-hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
+		align-items: center;
+		gap: clamp(3rem, 7vw, 7rem);
+		padding-block: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.home-hero-copy {
+		position: relative;
+		z-index: 1;
+	}
+
+	.home-hero h1 {
+		max-width: 790px;
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-display);
+		font-weight: 500;
+		letter-spacing: -0.052em;
+		line-height: 0.94;
+	}
+
+	.home-hero-lead {
+		margin: 2rem 0 0;
+	}
+
+	.home-actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.9rem;
+		margin-top: 2.25rem;
+	}
+
+	.hero-system-visual {
+		position: relative;
+		width: min(100%, 30rem);
+		margin-left: auto;
+	}
+
+	.hero-system-visual::before {
+		position: absolute;
+		inset: 5% 0 5% 10%;
+		border: 1px solid rgba(47, 111, 126, 0.13);
+		border-radius: 48% 52% 44% 56% / 54% 42% 58% 46%;
+		content: '';
+	}
+
+	.hero-system-visual svg {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.hero-canopy {
+		stroke: rgba(31, 77, 58, 0.18);
+		stroke-width: 1;
+	}
+
+	.hero-canopy-back {
+		fill: rgba(110, 139, 116, 0.5);
+	}
+
+	.hero-canopy-front {
+		fill: rgba(31, 77, 58, 0.85);
+	}
+
+	.hero-flow,
+	.hero-fibre {
+		fill: none;
+		stroke-linecap: round;
+	}
+
+	.hero-flow-one {
+		stroke: var(--color-ocean);
+		stroke-width: 3;
+	}
+
+	.hero-flow-two {
+		stroke: rgba(47, 111, 126, 0.42);
+		stroke-width: 2;
+	}
+
+	.hero-fibre {
+		stroke: var(--color-kraft);
+		stroke-width: 1.5;
+	}
+
+	.hero-water {
+		fill: rgba(220, 236, 239, 0.72);
+	}
+
+	.hero-corrugated > path:not(.hero-flute) {
+		fill: rgba(216, 195, 165, 0.32);
+		stroke: var(--color-forest);
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.hero-flute {
+		fill: none;
+		stroke: var(--color-ocean);
+		stroke-linecap: round;
+		stroke-width: 2;
+	}
+
+	.purpose-section {
+		background: var(--color-white);
+	}
+
+	.purpose-grid {
+		grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.7fr);
+	}
+
+	.purpose-copy {
+		padding-top: 3.35rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.purpose-copy p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 1.02rem;
+		line-height: 1.8;
+	}
+
+	.purpose-copy p + p {
+		margin-top: 1.35rem;
+	}
+
+	.focus-heading,
+	.insights-heading {
+		margin-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.focus-grid {
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+		list-style: none;
+	}
+
+	.focus-grid li {
+		min-height: 19rem;
+		padding: 2rem clamp(1.5rem, 3vw, 3rem) 2.5rem 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.focus-grid li + li {
+		padding-left: clamp(1.5rem, 3vw, 3rem);
+		border-left: 1px solid var(--color-border);
+	}
+
+	.focus-grid span,
+	.insight-number,
+	.vision-points span {
+		color: var(--color-moss);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.focus-grid h3,
+	.insights-grid h3 {
+		margin: 2.75rem 0 1rem;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h3);
+		font-weight: 500;
+		line-height: 1.25;
+	}
+
+	.focus-grid p,
+	.insights-grid p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.94rem;
+		line-height: 1.75;
+	}
+
+	.systems-section {
+		background: var(--color-sand);
+	}
+
+	.systems-grid {
+		grid-template-columns: minmax(22rem, 0.85fr) minmax(0, 0.9fr);
+		align-items: center;
+	}
+
+	.systems-visual {
+		width: min(100%, 35rem);
+	}
+
+	.systems-visual svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.system-ring {
+		fill: none;
+		stroke: rgba(31, 77, 58, 0.16);
+	}
+
+	.system-ring-one {
+		stroke-width: 1.5;
+	}
+
+	.system-ring-two {
+		stroke-dasharray: 4 9;
+		stroke-width: 1;
+	}
+
+	.system-land,
+	.system-water,
+	.system-flute {
+		fill: none;
+		stroke-linecap: round;
+	}
+
+	.system-land {
+		stroke: var(--color-forest);
+		stroke-width: 3;
+	}
+
+	.system-water {
+		stroke: var(--color-ocean);
+		stroke-width: 2;
+	}
+
+	.system-layer {
+		fill: rgba(247, 246, 242, 0.55);
+		stroke: var(--color-moss);
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.system-flute {
+		stroke: var(--color-ocean);
+		stroke-width: 2;
+	}
+
+	.systems-copy > p:not(.eyebrow) {
+		max-width: 610px;
+		margin: 1.5rem 0 0;
+		color: #56615b;
+		line-height: 1.8;
+	}
+
+	.insights-section .section-heading-group h2 {
+		color: var(--color-forest-deep);
+	}
+
+	.insights-grid {
+		border-top: 1px solid rgba(47, 111, 126, 0.25);
+	}
+
+	.insights-grid article {
+		display: flex;
+		min-height: 21rem;
+		flex-direction: column;
+		padding: 2rem clamp(1.5rem, 3vw, 3rem) 2.5rem 0;
+		border-bottom: 1px solid rgba(47, 111, 126, 0.25);
+	}
+
+	.insights-grid article + article {
+		padding-left: clamp(1.5rem, 3vw, 3rem);
+		border-left: 1px solid rgba(47, 111, 126, 0.25);
+	}
+
+	.insights-grid .text-link {
+		align-self: flex-start;
+		margin-top: auto;
+		padding-top: 2rem;
+	}
+
+	.vision-section {
+		position: relative;
+		overflow: hidden;
+		background: var(--color-forest-deep);
+		color: var(--color-off-white);
+	}
+
+	.vision-section::after {
+		position: absolute;
+		right: -10%;
+		bottom: -9rem;
+		width: min(50rem, 60vw);
+		height: 20rem;
+		border: 1px solid rgba(220, 236, 239, 0.16);
+		border-radius: 50% 50% 0 0;
+		content: '';
+		transform: rotate(-7deg);
+	}
+
+	.vision-grid {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(19rem, 0.55fr);
+		gap: clamp(4rem, 10vw, 9rem);
+	}
+
+	.vision-section .eyebrow {
+		color: var(--color-kraft);
+	}
+
+	.vision-section .section-heading-group h2 {
+		color: var(--color-off-white);
+	}
+
+	.vision-message {
+		max-width: 720px;
+		margin: 2rem 0 0;
+		color: rgba(247, 246, 242, 0.76);
+		font-size: var(--text-lead);
+		line-height: 1.8;
+	}
+
+	.vision-points {
+		align-self: end;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid rgba(247, 246, 242, 0.18);
+		list-style: none;
+	}
+
+	.vision-points li {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: 0.75rem;
+		padding-block: 1rem;
+		border-bottom: 1px solid rgba(247, 246, 242, 0.18);
+		color: var(--color-off-white);
+		font-size: 0.92rem;
+		font-weight: 600;
+	}
+
+	.vision-points span {
+		color: var(--color-kraft);
+	}
+
+	.home-cta h2 {
+		margin: 0;
+		color: var(--color-off-white);
+		font-family: var(--font-display);
+		font-size: var(--text-h2);
+		font-weight: 500;
+		letter-spacing: -0.035em;
+		line-height: 1.08;
+	}
+
+	.home-cta p:not(.eyebrow) {
+		max-width: 650px;
+		margin: 1.5rem auto 0;
+		color: rgba(247, 246, 242, 0.76);
+		line-height: 1.8;
+	}
+
+	.home-cta-actions {
+		justify-content: center;
+	}
+
+	@media (max-width: 960px) {
+		.home-hero-grid,
+		.systems-grid,
+		.vision-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.home-hero-grid {
+			gap: 0;
+			padding-bottom: 2.5rem;
+		}
+
+		.hero-system-visual {
+			width: min(72%, 28rem);
+			margin: -2.5rem 0 0 auto;
+		}
+
+		.systems-visual {
+			width: min(85%, 33rem);
+			margin-inline: auto;
+		}
+
+		.vision-grid {
+			gap: 4rem;
+		}
+	}
+
+	@media (max-width: 800px) {
+		.purpose-copy {
+			padding-top: 2rem;
+		}
+
+		.focus-grid,
+		.insights-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.focus-grid li,
+		.insights-grid article {
+			min-height: auto;
+			padding: 1.75rem 0 2.25rem;
+		}
+
+		.focus-grid li + li,
+		.insights-grid article + article {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.focus-grid h3,
+		.insights-grid h3 {
+			margin-top: 1.75rem;
+		}
+
+		.insights-grid .text-link {
+			margin-top: 1.75rem;
+			padding-top: 0;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.home-hero-grid {
+			padding-block: 2rem 0;
+		}
+
+		.home-hero h1 {
+			font-size: clamp(3rem, 16vw, 4.4rem);
+		}
+
+		.home-actions {
+			align-items: stretch;
+			flex-direction: column;
+		}
+
+		.hero-system-visual,
+		.systems-visual {
+			width: 100%;
+			margin-top: -1rem;
+		}
+	}
+</style>

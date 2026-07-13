@@ -1,0 +1,834 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const productCategories = [
+	{
+		title: 'Corrugated Boxes',
+		description:
+			'Paper-based boxes designed for product protection, storage and transportation across a wide range of industries.',
+		applications: 'Shipping, warehousing, retail distribution and general product protection.',
+		consideration:
+			'Board grade and box dimensions can be selected to provide the required protection while limiting avoidable fibre use.',
+	},
+	{
+		title: 'Custom-Sized Packaging',
+		description:
+			'Packaging designed around product dimensions to help reduce empty space, excess material and movement during transport.',
+		applications: 'Products with specific dimensions, fragile goods, kits and grouped components.',
+		consideration:
+			'Right-sizing can reduce material demand, additional void fill and inefficient use of storage or transport space.',
+	},
+	{
+		title: 'Industrial Packaging',
+		description:
+			'Corrugated packaging intended for heavier, larger or more demanding industrial applications.',
+		applications: 'Engineering components, machinery parts, bulk goods and manufacturing supply chains.',
+		consideration:
+			'Structural design should balance higher protection requirements with practical material use and handling efficiency.',
+	},
+	{
+		title: 'E-Commerce Packaging',
+		description:
+			'Packaging designed for efficient fulfilment, product protection, handling and customer delivery.',
+		applications: 'Parcel delivery, direct-to-consumer goods, subscription products and multi-item orders.',
+		consideration:
+			'Simple paper-based formats and appropriate sizing can support easier recycling and reduce unnecessary void space.',
+	},
+	{
+		title: 'Inserts and Partitions',
+		description:
+			'Paper-based internal protection used to separate, organise and stabilise products inside a package.',
+		applications: 'Glassware, electronics, components, bottles and products packed in sets.',
+		consideration:
+			'Paper-based inserts may replace some plastic protection while helping prevent movement and product damage.',
+	},
+	{
+		title: 'Recycled-Fibre Packaging',
+		description:
+			'Packaging solutions capable of using recycled paper fibre where product performance and application requirements permit.',
+		applications: 'Secondary packaging, transport packaging and applications suited to recycled-content board.',
+		consideration:
+			'Recycled fibre can support material circularity when its strength, cleanliness and performance match the intended use.',
+	},
+];
+
+const applications = [
+	'Furniture and home products',
+	'Food and consumer goods',
+	'E-commerce',
+	'Automotive and engineering components',
+	'Electronics',
+	'Industrial products',
+	'Retail products',
+	'Logistics and distribution',
+];
+
+const considerations = [
+	{
+		title: 'Product protection',
+		text: 'The structure should control movement and withstand the likely impacts, compression and vibration of distribution.',
+	},
+	{
+		title: 'Board strength',
+		text: 'Board grade and flute profile should be matched to product weight, stacking demands and handling conditions.',
+	},
+	{
+		title: 'Paper composition',
+		text: 'Paper selection should consider strength, print needs, surface performance and compatibility with recycling systems.',
+	},
+	{
+		title: 'Recycled fibre suitability',
+		text: 'Recycled content should be selected where it can meet the cleanliness and performance requirements of the application.',
+	},
+	{
+		title: 'Moisture exposure',
+		text: 'Expected humidity, condensation and direct moisture contact can influence material selection and structural performance.',
+	},
+	{
+		title: 'Transport and handling conditions',
+		text: 'Distance, handling frequency, pallet patterns and storage environments all affect the protection a pack must provide.',
+	},
+];
+
+const approachPoints = [
+	'Customer-specific packaging design',
+	'Reduction of avoidable material',
+	'Protection against transport damage',
+	'Continuous design improvement',
+];
+---
+
+<BaseLayout
+	title="Eco-Friendly Packaging Products | Polar Canvas"
+	description="Explore paper-based and resource-efficient packaging solutions including corrugated boxes, custom-sized packaging, industrial packaging and e-commerce packaging."
+>
+	<Header />
+
+	<main>
+		<section class="products-hero">
+			<div class="container products-hero-grid">
+				<div>
+					<p class="eyebrow">Eco-Friendly Products</p>
+					<h1>Packaging designed around materials, protection and efficiency.</h1>
+					<p class="lead products-hero-lead">
+						Polar Canvas develops paper-based packaging solutions intended to protect products,
+						reduce avoidable material use and support more efficient storage, transport and
+						recycling.
+					</p>
+				</div>
+
+				<div class="fold-visual" aria-hidden="true">
+					<svg viewBox="0 0 560 430" role="presentation">
+						<path class="fold-plane fold-plane-back" d="M58 130L282 56L502 130L278 207L58 130Z" />
+						<path class="fold-plane fold-plane-front" d="M58 204L278 128L502 204L281 282L58 204Z" />
+						<path class="fold-edge" d="M58 241L281 315L502 241" />
+						<path class="fold-flute" d="M74 230C93 208 112 208 131 230S169 252 188 230S226 208 245 230S283 252 302 230S340 208 359 230S397 252 416 230S454 208 486 230" />
+						<path class="forest-line" d="M18 356C115 240 201 322 284 198C351 98 434 83 545 42" />
+						<path class="water-line" d="M5 401C127 295 220 379 318 257C384 175 454 160 558 118" />
+					</svg>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space philosophy-section" aria-labelledby="philosophy-heading">
+			<div class="container editorial-two-column philosophy-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">Our Product Approach</p>
+					<h2 id="philosophy-heading">Use the right material, in the right amount, for the right purpose.</h2>
+				</div>
+				<div class="philosophy-copy">
+					<p>
+						Good packaging begins with the protection a product actually needs. Material grade,
+						structure and dimensions should work together to control damage without adding
+						unnecessary layers or empty space.
+					</p>
+					<p>
+						Recyclability, transport efficiency and manufacturing practicality must be considered
+						alongside customer-specific requirements. The aim is a balanced solution that performs
+						throughout its useful life while using resources carefully.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space surface-muted products-section" aria-labelledby="solutions-heading">
+			<div class="container">
+				<div class="section-heading-group products-heading">
+					<p class="eyebrow">Product Categories</p>
+					<h2 id="solutions-heading">Packaging Solutions</h2>
+					<p>
+						A considered range of paper-based formats for different products, supply chains and
+						protection requirements.
+					</p>
+				</div>
+
+				<div class="product-grid">
+					{
+						productCategories.map(({ title, description, applications, consideration }, index) => (
+							<article class="product-item">
+								<span class="item-number">{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<p class="product-description">{description}</p>
+								<dl>
+									<div>
+										<dt>Typical applications</dt>
+										<dd>{applications}</dd>
+									</div>
+									<div>
+										<dt>Sustainability consideration</dt>
+										<dd>{consideration}</dd>
+									</div>
+								</dl>
+								<a class="text-link" href="#" aria-label={`Learn more about ${title} (coming soon)`}>
+									Learn more
+								</a>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space applications-section" aria-labelledby="applications-heading">
+			<div class="container">
+				<div class="section-heading-group application-heading">
+					<p class="eyebrow">Packaging by Application</p>
+					<h2 id="applications-heading">Designed for Different Packaging Needs</h2>
+				</div>
+
+				<ul class="application-matrix">
+					{applications.map((application, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{application}</li>)}
+				</ul>
+
+				<p class="application-note">
+					Packaging design should always consider product weight, dimensions, handling conditions,
+					transport distance, storage and required protection.
+				</p>
+			</div>
+		</section>
+
+		<section class="section-space surface-ocean sizing-section" aria-labelledby="sizing-heading">
+			<div class="container split-section sizing-grid">
+				<div class="section-heading-group sizing-copy">
+					<p class="eyebrow">Why Right-Sizing Matters</p>
+					<h2 id="sizing-heading">Less empty space. Better material use.</h2>
+					<p>
+						Oversized boxes consume more material and often require additional fillers. Excess space
+						can also allow products to move, increasing the possibility of damage during handling and
+						transport.
+					</p>
+					<p>
+						Packaging designed around the product can improve storage and vehicle utilisation while
+						reducing avoidable material. Better sizing may also lower the total cost of packaging and
+						distribution.
+					</p>
+				</div>
+
+				<figure class="sizing-figure">
+					<svg viewBox="0 0 620 370" role="img" aria-labelledby="sizing-diagram-title sizing-diagram-description">
+						<title id="sizing-diagram-title">Oversized and right-sized packaging comparison</title>
+						<desc id="sizing-diagram-description">
+							The oversized package has a large amount of empty space around the product. The
+							right-sized package fits the same product more closely and uses less packaging area.
+						</desc>
+						<g class="package-comparison package-oversized">
+							<rect x="30" y="68" width="260" height="220" />
+							<rect class="product-shape" x="111" y="138" width="98" height="80" />
+							<path class="empty-space" d="M48 94H272M48 262H272M56 110V246M264 110V246" />
+							<text x="160" y="332" text-anchor="middle">Oversized package</text>
+						</g>
+						<path class="comparison-arrow" d="M309 178H359M344 163L359 178L344 193" />
+						<g class="package-comparison package-right-sized">
+							<rect x="384" y="112" width="202" height="148" />
+							<rect class="product-shape" x="436" y="146" width="98" height="80" />
+							<text x="485" y="304" text-anchor="middle">Right-sized package</text>
+						</g>
+					</svg>
+					<figcaption>Matching package dimensions more closely to the product reduces unused volume.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="section-space considerations-section" aria-labelledby="considerations-heading">
+			<div class="container">
+				<div class="section-heading-group considerations-heading">
+					<p class="eyebrow">Material and Design Considerations</p>
+					<h2 id="considerations-heading">Responsible packaging requires balanced decisions.</h2>
+				</div>
+
+				<div class="feature-grid-three considerations-grid">
+					{
+						considerations.map(({ title, text }, index) => (
+							<article>
+								<span class="item-number">{String(index + 1).padStart(2, '0')}</span>
+								<h3>{title}</h3>
+								<p>{text}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="section-space surface-forest approach-section" aria-labelledby="approach-heading">
+			<div class="container approach-grid">
+				<div class="section-heading-group">
+					<p class="eyebrow">How We Work</p>
+					<h2 id="approach-heading">Packaging improvement starts with understanding the product.</h2>
+					<p class="approach-message">
+						Polar Canvas works to understand product dimensions, weight, handling conditions,
+						storage requirements and transport risks before recommending a packaging structure. The
+						objective is to balance protection, material use, manufacturing practicality and cost.
+					</p>
+				</div>
+
+				<ul class="approach-list">
+					{approachPoints.map((point, index) => <li><span>{String(index + 1).padStart(2, '0')}</span>{point}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="cta-section-global products-cta" aria-labelledby="products-cta-heading">
+			<div class="container-narrow">
+				<p class="eyebrow">Considered choices</p>
+				<h2 id="products-cta-heading">Explore better packaging choices.</h2>
+				<p>
+					Good packaging protects the product, uses materials responsibly and performs efficiently
+					throughout the supply chain.
+				</p>
+				<div class="products-actions">
+					<a class="button button-primary" href="/sustainable-packaging">
+						Learn About Sustainable Packaging
+					</a>
+					<a class="button button-outline" href="#">Contact Polar Canvas</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.products-hero {
+		overflow: hidden;
+		background: var(--color-off-white);
+	}
+
+	.products-hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+		align-items: center;
+		gap: clamp(3rem, 8vw, 8rem);
+		padding-block: clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.products-hero h1 {
+		max-width: 790px;
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h1);
+		font-weight: 500;
+		letter-spacing: -0.045em;
+		line-height: 0.99;
+	}
+
+	.products-hero-lead {
+		margin: 2rem 0 0;
+	}
+
+	.fold-visual {
+		width: min(100%, 28rem);
+		margin-left: auto;
+	}
+
+	.fold-visual svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.fold-plane {
+		stroke: var(--color-forest);
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.fold-plane-back {
+		fill: rgba(216, 195, 165, 0.55);
+	}
+
+	.fold-plane-front {
+		fill: rgba(238, 231, 218, 0.8);
+	}
+
+	.fold-edge,
+	.fold-flute,
+	.forest-line,
+	.water-line {
+		fill: none;
+		stroke-linecap: round;
+	}
+
+	.fold-edge {
+		stroke: var(--color-moss);
+		stroke-width: 1.5;
+	}
+
+	.fold-flute {
+		stroke: var(--color-ocean);
+		stroke-width: 2.5;
+	}
+
+	.forest-line {
+		stroke: var(--color-forest);
+		stroke-width: 2.5;
+	}
+
+	.water-line {
+		stroke: rgba(47, 111, 126, 0.48);
+		stroke-width: 2;
+	}
+
+	.philosophy-section {
+		background: var(--color-white);
+	}
+
+	.philosophy-grid {
+		grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.72fr);
+	}
+
+	.philosophy-copy {
+		padding-top: 3.25rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.philosophy-copy p,
+	.sizing-copy > p:not(.eyebrow) {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 1.01rem;
+		line-height: 1.8;
+	}
+
+	.philosophy-copy p + p,
+	.sizing-copy > p + p {
+		margin-top: 1.35rem;
+	}
+
+	.products-heading,
+	.application-heading,
+	.considerations-heading {
+		margin-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.product-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		border-top: 1px solid var(--color-border);
+	}
+
+	.product-item {
+		display: flex;
+		min-height: 35rem;
+		flex-direction: column;
+		padding: 2.25rem clamp(1.5rem, 4vw, 4rem) 3rem 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.product-item:nth-child(even) {
+		padding-right: 0;
+		padding-left: clamp(1.5rem, 4vw, 4rem);
+		border-left: 1px solid var(--color-border);
+	}
+
+	.item-number {
+		color: var(--color-moss);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.product-item h3,
+	.considerations-grid h3 {
+		margin: 2rem 0 1rem;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h3);
+		font-weight: 500;
+		line-height: 1.25;
+	}
+
+	.product-description,
+	.considerations-grid p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.94rem;
+		line-height: 1.75;
+	}
+
+	.product-item dl {
+		margin: 1.75rem 0 2rem;
+	}
+
+	.product-item dl > div {
+		padding-block: 1rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.product-item dl > div:last-child {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.product-item dt {
+		margin-bottom: 0.45rem;
+		color: var(--color-ocean);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.product-item dd {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.86rem;
+		line-height: 1.65;
+	}
+
+	.product-item .text-link {
+		align-self: flex-start;
+		margin-top: auto;
+	}
+
+	.application-matrix {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-border);
+		list-style: none;
+	}
+
+	.application-matrix li {
+		display: flex;
+		min-height: 8.5rem;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1.4rem;
+		border-right: 1px solid var(--color-border);
+		border-bottom: 1px solid var(--color-border);
+		color: var(--color-charcoal);
+		font-size: 0.92rem;
+		font-weight: 600;
+		line-height: 1.45;
+	}
+
+	.application-matrix li:nth-child(4n + 1) {
+		padding-left: 0;
+	}
+
+	.application-matrix li:nth-child(4n) {
+		padding-right: 0;
+		border-right: 0;
+	}
+
+	.application-matrix span {
+		color: var(--color-moss);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	.application-note {
+		max-width: 820px;
+		margin: 2.5rem 0 0;
+		padding-left: 1.25rem;
+		border-left: 2px solid var(--color-ocean);
+		color: var(--color-muted);
+		font-size: 0.94rem;
+		line-height: 1.75;
+	}
+
+	.sizing-grid {
+		grid-template-columns: minmax(0, 0.8fr) minmax(24rem, 1fr);
+		align-items: center;
+	}
+
+	.sizing-section .section-heading-group h2 {
+		color: var(--color-forest-deep);
+	}
+
+	.sizing-copy > p:not(.eyebrow) {
+		margin-top: 1.5rem;
+		color: #4f6059;
+	}
+
+	.sizing-figure {
+		margin: 0;
+	}
+
+	.sizing-figure svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.package-comparison > rect:first-child {
+		fill: rgba(247, 246, 242, 0.48);
+		stroke: var(--color-forest);
+		stroke-width: 2;
+	}
+
+	.product-shape {
+		fill: var(--color-kraft);
+		stroke: var(--color-forest-deep);
+		stroke-width: 1.5;
+	}
+
+	.empty-space {
+		fill: none;
+		stroke: var(--color-ocean);
+		stroke-dasharray: 5 7;
+		stroke-width: 1.5;
+	}
+
+	.comparison-arrow {
+		fill: none;
+		stroke: var(--color-ocean);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 2;
+	}
+
+	.package-comparison text {
+		fill: var(--color-forest-deep);
+		font-family: var(--font-body);
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	.sizing-figure figcaption {
+		max-width: 32rem;
+		margin: 1rem auto 0;
+		color: #53635c;
+		font-size: 0.8rem;
+		line-height: 1.6;
+		text-align: center;
+	}
+
+	.considerations-grid {
+		border-top: 1px solid var(--color-border);
+	}
+
+	.considerations-grid article {
+		min-height: 16rem;
+		padding: 2rem clamp(1.25rem, 3vw, 2.5rem) 2.5rem 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.considerations-grid article:not(:nth-child(3n + 1)) {
+		padding-left: clamp(1.25rem, 3vw, 2.5rem);
+		border-left: 1px solid var(--color-border);
+	}
+
+	.approach-section {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.approach-section::after {
+		position: absolute;
+		right: -8%;
+		bottom: -8rem;
+		width: min(46rem, 55vw);
+		height: 17rem;
+		border: 1px solid rgba(220, 236, 239, 0.16);
+		border-radius: 50% 50% 0 0;
+		content: '';
+		transform: rotate(-7deg);
+	}
+
+	.approach-grid {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.55fr);
+		gap: clamp(4rem, 10vw, 9rem);
+	}
+
+	.approach-section .section-heading-group h2 {
+		color: var(--color-off-white);
+	}
+
+	.approach-message {
+		max-width: 720px;
+		margin: 2rem 0 0;
+		color: rgba(247, 246, 242, 0.76);
+		font-size: var(--text-lead);
+		line-height: 1.8;
+	}
+
+	.approach-list {
+		align-self: end;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid rgba(247, 246, 242, 0.18);
+		list-style: none;
+	}
+
+	.approach-list li {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: 0.75rem;
+		padding-block: 1rem;
+		border-bottom: 1px solid rgba(247, 246, 242, 0.18);
+		color: var(--color-off-white);
+		font-size: 0.92rem;
+		font-weight: 600;
+	}
+
+	.approach-list span {
+		color: var(--color-kraft);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+	}
+
+	.products-cta h2 {
+		margin: 0;
+		color: var(--color-forest);
+		font-family: var(--font-display);
+		font-size: var(--text-h2);
+		font-weight: 500;
+		letter-spacing: -0.035em;
+		line-height: 1.08;
+	}
+
+	.products-cta p:not(.eyebrow) {
+		max-width: 640px;
+		margin: 1.5rem auto 0;
+		color: var(--color-muted);
+		line-height: 1.8;
+	}
+
+	.products-actions {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.9rem;
+		margin-top: 2.25rem;
+	}
+
+	@media (max-width: 960px) {
+		.products-hero-grid,
+		.sizing-grid,
+		.approach-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.products-hero-grid {
+			gap: 0;
+		}
+
+		.fold-visual {
+			width: min(72%, 27rem);
+			margin: -1rem 0 0 auto;
+		}
+
+		.sizing-figure {
+			width: min(100%, 39rem);
+			margin-inline: auto;
+		}
+
+		.considerations-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.considerations-grid article:not(:nth-child(3n + 1)) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.considerations-grid article:nth-child(even) {
+			padding-left: clamp(1.25rem, 3vw, 2.5rem);
+			border-left: 1px solid var(--color-border);
+		}
+	}
+
+	@media (max-width: 800px) {
+		.philosophy-copy {
+			padding-top: 2rem;
+		}
+
+		.product-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.product-item,
+		.product-item:nth-child(even) {
+			min-height: auto;
+			padding: 2rem 0 2.5rem;
+			border-left: 0;
+		}
+
+		.application-matrix {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.application-matrix li:nth-child(n) {
+			padding: 1.25rem;
+			border-right: 1px solid var(--color-border);
+		}
+
+		.application-matrix li:nth-child(odd) {
+			padding-left: 0;
+		}
+
+		.application-matrix li:nth-child(even) {
+			padding-right: 0;
+			border-right: 0;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.products-hero-grid {
+			padding-block: 2rem 0;
+		}
+
+		.products-hero h1 {
+			font-size: clamp(2.7rem, 13.5vw, 4rem);
+		}
+
+		.fold-visual {
+			width: 100%;
+		}
+
+		.application-matrix,
+		.considerations-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.application-matrix li:nth-child(n) {
+			min-height: auto;
+			padding: 1.1rem 0;
+			border-right: 0;
+		}
+
+		.considerations-grid article,
+		.considerations-grid article:nth-child(even) {
+			min-height: auto;
+			padding: 1.75rem 0 2rem;
+			border-left: 0;
+		}
+
+		.products-actions {
+			align-items: stretch;
+			flex-direction: column;
+		}
+	}
+</style>
